@@ -21,3 +21,27 @@
 
 @utility caps { text-transform: uppercase; letter-spacing: 0.04em; }
 @utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+/* ---------- Motion ---------- */
+@theme { --ease-out-soft: cubic-bezier(0.2, 0, 0, 1); }
+
+/* Scroll reveal (only when JS is on and motion is allowed) */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    translate: 0 12px;
+    transition: opacity 600ms var(--ease-out-soft), translate 600ms var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js [data-reveal].is-in { opacity: 1; translate: 0 0; }
+}
+
+/* Page transitions: shared cover morph keeps its crop */
+::view-transition-old(*.cover),
+::view-transition-new(*.cover) { height: 100%; width: 100%; object-fit: cover; overflow: clip; }
+::view-transition-group(*.cover) { animation-duration: 450ms; animation-timing-function: var(--ease-out-soft); }
+
+/* Theme switch: replace the crossfade with the circle reveal; nothing else animates */
+html.theme-vt * { view-transition-name: none !important; }
+html.theme-vt::view-transition-old(root),
+html.theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

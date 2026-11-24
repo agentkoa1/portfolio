@@ -16,8 +16,8 @@ const tags = (t: string[]) => t.join(' | ');
     <!-- Hero -->
     <section class="pb-16 md:pb-20">
       <Image src={cover} alt="" widths={[640, 1280]} sizes="(min-width: 768px) 640px, 100vw" priority class="aspect-[343/200] w-full rounded-2xl bg-placeholder object-cover md:aspect-[640/256]" />
-      <h1 class="mt-8 text-[28px] leading-[1.2] font-medium tracking-[-0.015em] md:mt-10">i care about every frame i made</h1>
-      <div class="mt-4 space-y-7 text-[15px] leading-[1.65] text-secondary md:text-[17px]">
+      <h1 data-reveal class="mt-8 text-[28px] leading-[1.2] font-medium tracking-[-0.015em] md:mt-10">i care about every frame i made</h1>
+      <div data-reveal style="--reveal-delay:80ms" class="mt-4 space-y-7 text-[15px] leading-[1.65] text-secondary md:text-[17px]">
         <p>I’m a motion designer and video creator who turns complex ideas into clear visual stories. My work spans digital experiences, ad films and tangible products. Outside of work, I balance staying active with creating to unwind it.</p>
         <p>Currently, I’m a product guide at Arc’teryx Equipment, previously a graphic designer at Douglas College, and a recent graduate of SFU’s School of Interactive Arts and Technology.</p>
       </div>
@@ -34,12 +34,12 @@ const tags = (t: string[]) => t.join(' | ');
       </div>
 
       <ul class="mt-4 md:mt-6 md:group-data-[view=grid]/works:grid md:group-data-[view=grid]/works:grid-cols-2 md:group-data-[view=grid]/works:gap-x-4 md:group-data-[view=grid]/works:gap-y-8">
-        {projects.map((p) => (
-          <li data-row={p.id}>
+        {projects.map((p, i) => (
+          <li data-row={p.id} data-reveal style={`--reveal-delay:${i * 70}ms`}>
             <a href={`/work/${p.id}`} class="group/card block">
               <!-- Grid card (desktop) -->
               <div class="hidden md:group-data-[view=grid]/works:block">
-                <Media label="Image / Video" src={p.data.cover} video={p.data.preview} alt={p.data.coverAlt} sizes="312px" class="aspect-[16/10] border border-separator transition-transform duration-300 group-hover/card:scale-[1.01]" />
+                <Media label="Image / Video" src={p.data.cover} video={p.data.preview} alt={p.data.coverAlt} sizes="312px" vt={`cover-${p.id}`} class="aspect-[16/10] border border-separator transition-transform duration-300 group-hover/card:scale-[1.01]" />
                 <p class="mt-3 text-[17px] leading-[1.4]">{p.data.title}</p>
               </div>
               <!-- List row (mobile always, desktop in list view) -->
@@ -66,7 +66,7 @@ const tags = (t: string[]) => t.join(' | ');
     </section>
 
     <!-- Side Quests teaser -->
-    <section class="pb-8">
+    <section data-reveal class="pb-8">
       <div class="flex items-end justify-between gap-6">
         <div>
           <h2 class="text-[20px] leading-[1.05] font-semibold">Side Quests</h2>
@@ -88,7 +88,9 @@ const tags = (t: string[]) => t.join(' | ');
 </Base>
 
 <script>
-  const works = document.getElementById('work')!;
+document.addEventListener('astro:page-load', () => {
+  const works = document.getElementById('work');
+  if (!works) return;
   const btns = works.querySelectorAll<HTMLButtonElement>('[data-view-btn]');
   const setView = (v: string) => {
     works.dataset.view = v;
@@ -113,4 +115,5 @@ const tags = (t: string[]) => t.join(' | ');
     row.addEventListener('focusin', () => show(true));
     row.addEventListener('focusout', () => show(false));
   });
+});
 </script>

@@ -13,7 +13,7 @@ const total = sideQuests.length;
   </div>
 
   <!-- Strip: starts on the column, bleeds off the right edge -->
-  <ul id="strip" class="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pr-4 pb-6 md:mt-12 md:gap-8 [padding-left:max(16px,calc(50vw-320px))] [scroll-padding-left:max(16px,calc(50vw-320px))]">
+  <ul id="strip" data-reveal class="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pr-4 pb-6 md:mt-12 md:gap-8 [padding-left:max(16px,calc(50vw-320px))] [scroll-padding-left:max(16px,calc(50vw-320px))]">
     {sideQuests.map((q, i) => (
       <li class="w-[min(280px,80vw)] shrink-0 snap-start md:w-[360px]" data-caption={`${q.location} · ${q.month}`}>
         <figure class="border border-separator bg-white p-2 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)]">
@@ -43,7 +43,9 @@ const total = sideQuests.length;
 </Base>
 
 <script>
-  const strip = document.getElementById('strip')!;
+document.addEventListener('astro:page-load', () => {
+  const strip = document.getElementById('strip');
+  if (!strip) return;
   const cards = [...strip.children] as HTMLElement[];
   const cur = document.getElementById('sq-current')!;
   const bar = document.getElementById('sq-bar')!;
@@ -61,4 +63,5 @@ const total = sideQuests.length;
     cap.textContent = cards[i]?.dataset.caption ?? '';
   };
   strip.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+});
 </script>

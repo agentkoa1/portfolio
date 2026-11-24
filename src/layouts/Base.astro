@@ -3,6 +3,7 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { ClientRouter } from 'astro:transitions';
 interface Props { title?: string; description?: string }
 const { title, description = 'August Othanavathakit — motion designer and video creator who turns complex ideas into clear visual stories.' } = Astro.props;
 const pageTitle = title ? `${title} — August Othanavathakit` : 'August Othanavathakit';
@@ -21,8 +22,10 @@ const pageTitle = title ? `${title} — August Othanavathakit` : 'August Othanav
         try { t = localStorage.getItem('theme'); } catch {}
         if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.dataset.theme = t;
+        document.documentElement.classList.add('js');
       })();
     </script>
+    <ClientRouter />
   </head>
   <body class="bg-bg text-label">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-bg focus:px-3 focus:py-2">Skip to content</a>
@@ -31,18 +34,58 @@ const pageTitle = title ? `${title} — August Othanavathakit` : 'August Othanav
     <Footer />
     <script>
       const root = document.documentElement;
-      const sync = () => {
+      const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const label = () => {
         const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
         document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-label', `Switch to ${next} mode`));
       };
-      sync();
-      document.querySelectorAll('[data-theme-toggle]').forEach((btn) =>
-        btn.addEventListener('click', () => {
+
+      // Keep the theme (and JS flag) when the router swaps pages.
+      document.addEventListener('astro:before-swap', (e) => {
+        e.newDocument.documentElement.dataset.theme = root.dataset.theme;
+        e.newDocument.documentElement.classList.add('js');
+      });
+
+      // Theme switch: circle reveal from the sun/moon icon.
+      document.addEventListener('click', (e) => {
+        const btn = (e.target as Element).closest<HTMLElement>('[data-theme-toggle]');
+        if (!btn) return;
+        const apply = () => {
           root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
           try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-          sync();
-        }),
-      );
+          label();
+        };
+        const spin = () => {
+          const icon = [...btn.querySelectorAll('svg')].find((s) => s.getClientRects().length);
+          icon?.animate({ transform: ['rotate(-90deg) scale(0.6)', 'none'], opacity: [0, 1] }, { duration: 400, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+        };
+        if (!document.startViewTransition || reduced()) { apply(); return; }
+        const r = btn.getBoundingClientRect();
+        const x = r.left + r.width / 2, y = r.top + r.height / 2;
+        const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        root.classList.add('theme-vt');
+        const t = document.startViewTransition(apply);
+        t.ready.then(() => {
+          spin();
+          root.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+            { duration: 500, easing: 'cubic-bezier(0.2, 0, 0, 1)', pseudoElement: '::view-transition-new(root)' },
+          );
+        });
+        t.finished.finally(() => root.classList.remove('theme-vt'));
+      });
+
+      // Scroll reveals: fade up once as things enter the screen.
+      document.addEventListener('astro:page-load', () => {
+        label();
+        const els = document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)');
+        if (reduced() || !('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-in')); return; }
+        const io = new IntersectionObserver((entries) => {
+          for (const en of entries) if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+        }, { rootMargin: '0px 0px -8% 0px' });
+        els.forEach((el) => io.observe(el));
+        document.addEventListener('astro:before-swap', () => io.disconnect(), { once: true });
+      });
     </script>
   </body>
 </html>

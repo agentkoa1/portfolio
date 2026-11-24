@@ -9,10 +9,11 @@ interface Props {
   class?: string;
   sizes?: string;
   radius?: string;
+  vt?: string; // shared-element name for the page transition morph
 }
-const { label, src, video, alt, class: cls = '', sizes = '(min-width: 768px) 640px, 100vw', radius = 'rounded-xl' } = Astro.props;
+const { label, src, video, alt, class: cls = '', sizes = '(min-width: 768px) 640px, 100vw', radius = 'rounded-xl', vt } = Astro.props;
 ---
-<div class:list={['relative overflow-hidden bg-placeholder', radius, cls]}>
+<div class:list={['relative overflow-hidden bg-placeholder', radius, cls]} style={vt ? `view-transition-name:${vt};view-transition-class:cover` : undefined}>
   {video ? (
     <video src={video} autoplay muted loop playsinline preload="metadata" aria-label={alt ?? label} class="absolute inset-0 size-full object-cover"></video>
   ) : src ? (

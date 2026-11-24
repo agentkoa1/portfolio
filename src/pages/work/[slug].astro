@@ -88,10 +88,10 @@ const glance = [
       </nav>
 
       <div class="mx-auto max-w-[640px] px-4 pt-8 pb-16 md:px-0 md:pt-10">
-        <Media label="Project cover" src={d.cover} alt={d.coverAlt} class="aspect-video" />
+        <Media label="Project cover" src={d.cover} alt={d.coverAlt} vt={`cover-${project.id}`} class="aspect-video" />
         <div id="content" class="mt-12 space-y-12 md:space-y-16">
           {d.sections.map((s, i) => (
-            <section id={slug(s.title)} data-index-target={slug(s.title)} data-title={`${pad(i + 1)}  ${s.title}`} class="scroll-mt-20 space-y-4">
+            <section id={slug(s.title)} data-index-target={slug(s.title)} data-title={`${pad(i + 1)}  ${s.title}`} data-reveal class="scroll-mt-20 space-y-4">
               <h2 class="flex gap-2 text-[20px] leading-[1.5]">
                 <span class="font-medium text-secondary">{pad(i + 1)}</span>
                 <span class="font-semibold">{s.title}</span>
@@ -114,6 +114,12 @@ const glance = [
 </Base>
 
 <script>
+document.addEventListener('astro:page-load', () => {
+  const content = document.getElementById('content');
+  if (!content) return;
+  const ac = new AbortController();
+  document.addEventListener('astro:before-swap', () => ac.abort(), { once: true });
+
   // "Show all" on mobile
   document.querySelectorAll<HTMLButtonElement>('[data-show-all]').forEach((btn) =>
     btn.addEventListener('click', () => btn.closest<HTMLElement>('[data-collapse]')!.setAttribute('data-open', '')),
@@ -124,7 +130,6 @@ const glance = [
   const links = document.querySelectorAll<HTMLElement>('[data-index-link]');
   const current = document.querySelector<HTMLElement>('[data-bar-current]');
   const progress = document.querySelector<HTMLElement>('[data-bar-progress]');
-  const content = document.getElementById('content')!;
   const details = document.querySelector<HTMLDetailsElement>('#section-bar details');
   document.querySelectorAll('[data-bar-link]').forEach((a) => a.addEventListener('click', () => details && (details.open = false)));
 
@@ -144,6 +149,7 @@ const glance = [
       progress.style.width = `${p * 100}%`;
     }
   };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true, signal: ac.signal });
   update();
+});
 </script>
