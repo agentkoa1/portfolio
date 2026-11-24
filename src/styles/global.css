@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme inline {
+  --color-bg: var(--background);
+  --color-label: var(--label);
+  --color-secondary: var(--secondary-label);
+  --color-placeholder: var(--placeholder);
+  --color-separator: var(--separator);
+  /* Font still undecided (Inter vs SF Pro). System stack until then. */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+html { background: var(--background); color: var(--label); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }

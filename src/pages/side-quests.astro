@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { sideQuests } from '../lib/sideQuests';
+const total = String(sideQuests.length).padStart(2, '0');
+---
+<Base title="Side Quests">
+  <h1 class="text-[28px] font-medium">Side Quests</h1>
+  <ul id="strip" class="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4">
+    {sideQuests.map((q) => (
+      <li class="w-[80%] shrink-0 snap-start md:w-[60%]" data-caption={q.caption}>
+        <div class="bg-white p-3 shadow-md">
+          <Image src={q.src} alt={q.caption} widths={[400, 800]} sizes="(min-width: 768px) 384px, 80vw" class="aspect-[4/5] w-full object-cover" />
+        </div>
+        <p class="mt-3 text-[13px] uppercase tracking-wide text-secondary">{q.caption}</p>
+      </li>
+    ))}
+  </ul>
+  <div class="mt-4 flex items-center gap-4 text-[13px] text-secondary">
+    <span><span id="sq-current">01</span> / {total}</span>
+    <div class="h-px flex-1 bg-separator"><div id="sq-bar" class="h-px bg-label" style={`width:${100 / sideQuests.length}%`}></div></div>
+  </div>
+  <script>
+    const strip = document.getElementById('strip')!;
+    const cur = document.getElementById('sq-current')!;
+    const bar = document.getElementById('sq-bar')!;
+    const items = strip.children.length;
+    strip.addEventListener('scroll', () => {
+      const max = strip.scrollWidth - strip.clientWidth;
+      const i = max > 0 ? Math.round((strip.scrollLeft / max) * (items - 1)) : 0;
+      cur.textContent = String(i + 1).padStart(2, '0');
+      bar.style.width = `${((i + 1) / items) * 100}%`;
+    }, { passive: true });
+  </script>
+</Base>

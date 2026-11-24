@@ -1,0 +1,18 @@
+/* Synced from Figma › portfolio › Theme collection (Light / Dark).
+   Re-sync this file when a Theme variable changes in Figma. */
+:root {
+  --background: #FFFFFF;
+  --label: #000000;
+  --secondary-label: #3C3C43;
+  --placeholder: #E5E5EA;
+  --separator: #D1D1D6;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --background: #000000;
+  --label: #FFFFFF;
+  --secondary-label: #EBEBF5;
+  --placeholder: #2C2C2E;
+  --separator: #38383A;
+  color-scheme: dark;
+}
