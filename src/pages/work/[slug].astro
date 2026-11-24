@@ -1,28 +1,149 @@
 ---
-import { getCollection, render } from 'astro:content';
-import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Media from '../../components/Media.astro';
+import Blocks from '../../components/Blocks.astro';
+import { slug } from '../../lib/slug';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
-  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((p, i) => ({ params: { slug: p.id }, props: { project: p, next: all[(i + 1) % all.length] } }));
 }
-const { project } = Astro.props;
+const { project, next } = Astro.props;
 const d = project.data;
-const { Content } = await render(project);
+const pad = (n: number) => String(n).padStart(2, '0');
+
+// Contents index: numbered sections + the sub-topics marked with `index:`.
+const index = d.sections.flatMap((s, i) => [
+  { id: slug(s.title), label: s.title, num: pad(i + 1), sub: false },
+  ...s.blocks.filter((b) => b.sub && b.index).map((b) => ({ id: slug(b.sub!), label: b.index!, num: '', sub: true })),
+]);
+const meta = [
+  { label: 'Role', value: d.role },
+  { label: 'Timeline', value: d.timeline },
+  { label: 'Tools', value: d.tools },
+  { label: 'Team', value: [`Team of ${d.teamSize}`] },
+];
+const glance = [
+  { label: 'Problem', text: d.glance.problem },
+  { label: 'My role', text: d.glance.role },
+  { label: 'Outcome', text: d.glance.outcome },
+];
 ---
-<Base title={d.title}>
-  <a href="/#work" class="text-[13px] text-secondary hover:text-label">← All work</a>
-  <h1 class="mt-4 text-[28px] font-medium">{d.title}</h1>
-  <p class="text-[15px] text-secondary">{d.kicker}</p>
-  {d.award && <p class="mt-2 text-[13px]">🏆 {d.award}</p>}
-  <dl class="mt-8 grid grid-cols-2 gap-6 text-[13px] md:grid-cols-4">
-    <div><dt class="text-secondary">Role</dt><dd>{d.role.join(', ')}</dd></div>
-    <div><dt class="text-secondary">Timeline</dt><dd>{d.timeline}</dd></div>
-    <div><dt class="text-secondary">Tools</dt><dd>{d.tools.join(', ')}</dd></div>
-    <div><dt class="text-secondary">Team</dt><dd>Team of {d.teamSize}</dd></div>
-  </dl>
-  <Image src={d.cover} alt={d.coverAlt} widths={[640, 1280]} sizes="(min-width: 672px) 640px, 100vw" class="mt-10 aspect-[16/10] w-full rounded-lg object-cover" />
-  <article class="mt-10 text-[17px] leading-[1.65] text-secondary"><Content /></article>
-  {d.filmUrl && <a href={d.filmUrl} target="_blank" rel="noopener" class="mt-8 inline-block text-[15px] underline">Watch the film ↗</a>}
+<Base title={d.title} description={d.glance.problem}>
+  <!-- Mobile section bar -->
+  <div id="section-bar" class="sticky top-0 z-30 border-b border-separator bg-bg/95 backdrop-blur md:hidden">
+    <details class="group/bar">
+      <summary class="flex h-11 cursor-pointer list-none items-center justify-between px-4 [&::-webkit-details-marker]:hidden">
+        <span class="caps text-[13px] leading-[1.4]" data-bar-current>01&nbsp;&nbsp;{d.sections[0].title}</span>
+        <span class="caps text-[13px] leading-[1.4] text-secondary">Contents <span class="inline-block transition-transform group-open/bar:rotate-180">⌄</span></span>
+      </summary>
+      <ol class="space-y-1 px-4 pb-4">
+        {index.map((it) => (
+          <li><a href={`#${it.id}`} data-bar-link class:list={['caps block py-1.5 text-[13px] text-secondary', it.sub && 'pl-8']}>{it.num && <span class="inline-block w-8">{it.num}</span>}{it.label}</a></li>
+        ))}
+      </ol>
+    </details>
+    <div class="h-0.5 bg-separator"><div data-bar-progress class="h-full w-0 bg-label"></div></div>
+  </div>
+
+  <article class="relative">
+    <!-- Header -->
+    <header class="mx-auto max-w-[640px] px-4 pt-6 md:px-0 md:pt-8">
+      <a href="/#work" class="text-[15px] leading-[1.5] hover:underline underline-offset-4">← All work</a>
+      <h1 class="mt-4 text-[28px] leading-[1.2] font-medium tracking-[-0.015em]">{d.title}</h1>
+      <p class="caps mt-3 text-[13px] leading-[1.5] font-medium text-secondary">{d.kicker}</p>
+      {d.award && <p class="caps mt-1 text-[13px] leading-[1.5] font-medium">{d.award}</p>}
+      <dl class="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-separator pt-4 md:grid-cols-4">
+        {meta.map((m) => (
+          <div>
+            <dt class="text-[13px] leading-[1.5] text-secondary">{m.label}</dt>
+            <dd class="mt-1 text-[15px] leading-[1.5]">{m.value.map((v) => <span class="block">{v}</span>)}</dd>
+          </div>
+        ))}
+      </dl>
+      <section class="mt-6 space-y-3 rounded-xl bg-placeholder p-4 md:hidden" aria-label="At a glance">
+        <p class="caps text-[13px] leading-[1.5] font-medium text-secondary">At a glance</p>
+        {glance.map((g) => (
+          <div>
+            <p class="text-[13px] leading-[1.5] font-medium">{g.label}</p>
+            <p class="text-[15px] leading-[1.5] text-secondary">{g.text}</p>
+          </div>
+        ))}
+      </section>
+    </header>
+
+    <div class="relative">
+      <!-- Desktop contents index (left margin) -->
+      <nav class="absolute inset-y-0 left-[calc(50%-600px)] hidden w-[170px] xl:block" aria-label="Contents">
+        <ol class="sticky top-24">
+          {index.map((it) => (
+            <li>
+              <a href={`#${it.id}`} data-index-link={it.id} class:list={['caps flex py-2 text-[13px] leading-[1.4] text-secondary transition-colors hover:text-label data-[active]:text-label', it.sub && 'pl-8']}>
+                {it.num && <span class="w-8 shrink-0">{it.num}</span>}{it.label}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="mx-auto max-w-[640px] px-4 pt-8 pb-16 md:px-0 md:pt-10">
+        <Media label="Project cover" src={d.cover} alt={d.coverAlt} class="aspect-video" />
+        <div id="content" class="mt-12 space-y-12 md:space-y-16">
+          {d.sections.map((s, i) => (
+            <section id={slug(s.title)} data-index-target={slug(s.title)} data-title={`${pad(i + 1)}  ${s.title}`} class="scroll-mt-20 space-y-4">
+              <h2 class="flex gap-2 text-[20px] leading-[1.5]">
+                <span class="font-medium text-secondary">{pad(i + 1)}</span>
+                <span class="font-semibold">{s.title}</span>
+              </h2>
+              <Blocks blocks={s.blocks} filmUrl={d.filmUrl} />
+            </section>
+          ))}
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Next project -->
+  <a href={`/work/${next.id}`} class="group block border-t border-separator">
+    <div class="mx-auto flex max-w-[640px] items-center justify-between px-4 py-8 md:px-0">
+      <span class="text-[13px] leading-[1.5] text-secondary">Next project</span>
+      <span class="text-[20px] leading-[1.5]">{next.data.title} <span class="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span></span>
+    </div>
+  </a>
 </Base>
+
+<script>
+  // "Show all" on mobile
+  document.querySelectorAll<HTMLButtonElement>('[data-show-all]').forEach((btn) =>
+    btn.addEventListener('click', () => btn.closest<HTMLElement>('[data-collapse]')!.setAttribute('data-open', '')),
+  );
+
+  // Active section for the contents index + mobile bar
+  const targets = [...document.querySelectorAll<HTMLElement>('[data-index-target]')];
+  const links = document.querySelectorAll<HTMLElement>('[data-index-link]');
+  const current = document.querySelector<HTMLElement>('[data-bar-current]');
+  const progress = document.querySelector<HTMLElement>('[data-bar-progress]');
+  const content = document.getElementById('content')!;
+  const details = document.querySelector<HTMLDetailsElement>('#section-bar details');
+  document.querySelectorAll('[data-bar-link]').forEach((a) => a.addEventListener('click', () => details && (details.open = false)));
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = window.innerHeight * 0.3;
+    let active = targets[0];
+    for (const t of targets) if (t.getBoundingClientRect().top <= line) active = t;
+    const id = active?.dataset.indexTarget;
+    links.forEach((l) => l.toggleAttribute('data-active', l.dataset.indexLink === id));
+    const section = (active?.closest('section[data-title]') ?? active) as HTMLElement;
+    if (current && section?.dataset.title) current.textContent = section.dataset.title;
+    if (progress) {
+      const r = content.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (line - r.top) / r.height));
+      progress.style.width = `${p * 100}%`;
+    }
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+</script>

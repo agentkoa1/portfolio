@@ -1,0 +1,98 @@
+---
+import Media from './Media.astro';
+import { slug } from '../lib/slug';
+interface Props { blocks: any[]; filmUrl?: string }
+const { blocks, filmUrl } = Astro.props;
+
+// Merge consecutive media rows: desktop shows them as rows, mobile as one swipe strip.
+type Group = { kind: 'media'; rows: any[][] } | { kind: 'block'; b: any };
+const groups: Group[] = [];
+for (const b of blocks) {
+  const last = groups.at(-1);
+  if (b.media) last?.kind === 'media' ? last.rows.push(b.media) : groups.push({ kind: 'media', rows: [b.media] });
+  else groups.push({ kind: 'block', b });
+}
+const body = 'text-[15px] leading-[1.65] text-secondary md:text-[17px]';
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+{groups.map((g) => {
+  if (g.kind === 'media') {
+    const all = g.rows.flat();
+    return (
+      <div class="py-2">
+        <div class:list={['space-y-4', all.length > 1 && 'max-md:hidden']}>
+          {g.rows.map((row) => (
+            <div class:list={['grid gap-4', row.length > 1 && 'grid-cols-2']}>
+              {row.map((m: any) => <Media {...m} class={row.length > 1 ? 'aspect-[4/3]' : 'aspect-video'} sizes={row.length > 1 ? '312px' : '(min-width: 768px) 640px, 100vw'} />)}
+            </div>
+          ))}
+        </div>
+        {all.length > 1 && (
+          <div class="md:hidden">
+            <ul class="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4" aria-label="Swipe for more images">
+              {all.map((m: any) => <li class="w-[280px] shrink-0 snap-start"><Media {...m} class="aspect-[7/5]" sizes="280px" /></li>)}
+            </ul>
+            <p class="caps mt-2 text-[12px] text-secondary">{pad(all.length)} images · swipe →</p>
+          </div>
+        )}
+      </div>
+    );
+  }
+  const b = g.b;
+  const items: any[] | undefined = b.list ?? b.takeaways ?? b.bullets;
+  const c = b.collapse;
+  const hide = (i: number) => (c && i >= c.show ? 'max-md:hidden max-md:group-data-[open]/c:block' : '');
+  const more = c && items && (
+    <button type="button" data-show-all class="mt-4 text-[15px] leading-[1.4] md:hidden group-data-[open]/c:hidden">Show all {items.length} {c.noun} ↓</button>
+  );
+  if (b.p) return <p class={body}>{b.p}</p>;
+  if (b.sub) return <h3 id={slug(b.sub)} data-index-target={b.index ? slug(b.sub) : undefined} class="scroll-mt-24 pt-2 text-[15px] leading-[1.5] font-semibold">{b.sub}</h3>;
+  if (b.quote) return <blockquote class="my-2 border-l-2 border-label py-1 pl-4 text-[17px] leading-[1.45] md:text-[20px]">{b.quote}</blockquote>;
+  if (b.sources) return <p class="-mt-2 text-[12px] leading-[1.5] text-secondary">{b.sources}</p>;
+  if (b.film) return filmUrl ? <p><a href={filmUrl} target="_blank" rel="noopener" class="text-[15px] leading-[1.5] underline underline-offset-4 hover:no-underline">Watch the film ↗</a></p> : null;
+  if (b.stats) return (
+    <dl class="grid grid-cols-3 gap-4 py-2">
+      {b.stats.map((s: any) => (
+        <div>
+          <dt class="text-[24px] leading-[1.2] font-medium tracking-[-0.015em] md:text-[34px]">{s.value}</dt>
+          <dd class="mt-1 text-[13px] leading-[1.4] text-secondary md:text-[15px]">{s.label}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+  if (b.list) return (
+    <div class="group/c" data-collapse>
+      <dl class="space-y-4">
+        {b.list.map((it: any, i: number) => (
+          <div class={hide(i)}>
+            <dt class="caps text-[13px] leading-[1.5] font-medium">{it.label}</dt>
+            <dd class="mt-0.5 text-[15px] leading-[1.6] text-secondary">{it.text}</dd>
+          </div>
+        ))}
+      </dl>
+      {more}
+    </div>
+  );
+  if (b.takeaways) return (
+    <div class="group/c" data-collapse>
+      <div class="space-y-5">
+        {b.takeaways.map((t: any, i: number) => (
+          <div class={hide(i)}>
+            <h4 class="text-[17px] leading-[1.4] font-semibold">{t.title}</h4>
+            <p class:list={['mt-1', body]}>{t.text}</p>
+          </div>
+        ))}
+      </div>
+      {more}
+    </div>
+  );
+  if (b.bullets) return (
+    <div class="group/c" data-collapse>
+      <ul class="space-y-1.5 text-[15px] leading-[1.5] md:text-[17px] md:leading-[1.6]">
+        {b.bullets.map((t: string, i: number) => <li class:list={['flex gap-3', hide(i)]}><span aria-hidden="true">•</span><span>{t}</span></li>)}
+      </ul>
+      {more}
+    </div>
+  );
+  return null;
+})}

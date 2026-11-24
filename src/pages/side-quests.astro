@@ -2,34 +2,63 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { sideQuests } from '../lib/sideQuests';
-const total = String(sideQuests.length).padStart(2, '0');
+const pad = (n: number) => String(n).padStart(2, '0');
+const total = sideQuests.length;
 ---
-<Base title="Side Quests">
-  <h1 class="text-[28px] font-medium">Side Quests</h1>
-  <ul id="strip" class="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4">
-    {sideQuests.map((q) => (
-      <li class="w-[80%] shrink-0 snap-start md:w-[60%]" data-caption={q.caption}>
-        <div class="bg-white p-3 shadow-md">
-          <Image src={q.src} alt={q.caption} widths={[400, 800]} sizes="(min-width: 768px) 384px, 80vw" class="aspect-[4/5] w-full object-cover" />
-        </div>
-        <p class="mt-3 text-[13px] uppercase tracking-wide text-secondary">{q.caption}</p>
+<Base title="Side Quests" description="Images and short videos from life outside of work.">
+  <div class="mx-auto max-w-[640px] px-4 pt-6 md:px-0 md:pt-8">
+    <a href="/" class="text-[15px] leading-[1.5] hover:underline underline-offset-4">← Home</a>
+    <h1 class="mt-4 text-[28px] leading-[1.2] font-medium tracking-[-0.015em]">Side Quests</h1>
+    <p class="mt-4 text-[15px] leading-[1.65] text-secondary md:text-[17px]">Moments from outside of work — places I wander, things I notice, and the frames I keep.</p>
+  </div>
+
+  <!-- Strip: starts on the column, bleeds off the right edge -->
+  <ul id="strip" class="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pr-4 pb-6 md:mt-12 md:gap-8 [padding-left:max(16px,calc(50vw-320px))] [scroll-padding-left:max(16px,calc(50vw-320px))]">
+    {sideQuests.map((q, i) => (
+      <li class="w-[min(280px,80vw)] shrink-0 snap-start md:w-[360px]" data-caption={`${q.location} · ${q.month}`}>
+        <figure class="border border-separator bg-white p-2 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)]">
+          <div class="relative aspect-[3/4] overflow-hidden bg-placeholder">
+            {q.video ? (
+              <video src={q.video} autoplay muted loop playsinline preload="metadata" class="absolute inset-0 size-full object-cover"></video>
+            ) : q.image && (
+              <Image src={q.image} alt={`${q.location}, ${q.month}`} widths={[360, 720]} sizes="(min-width: 768px) 344px, 264px" loading={i < 3 ? 'eager' : 'lazy'} class="absolute inset-0 size-full object-cover" />
+            )}
+            <figcaption class="caps absolute inset-x-0 bottom-0 flex justify-between bg-gradient-to-t from-black/45 to-transparent px-3 pt-8 pb-3 text-[11px] leading-[1.4] font-medium text-white">
+              <span>{q.location}</span><span>{q.month}</span>
+            </figcaption>
+          </div>
+        </figure>
       </li>
     ))}
   </ul>
-  <div class="mt-4 flex items-center gap-4 text-[13px] text-secondary">
-    <span><span id="sq-current">01</span> / {total}</span>
-    <div class="h-px flex-1 bg-separator"><div id="sq-bar" class="h-px bg-label" style={`width:${100 / sideQuests.length}%`}></div></div>
+
+  <!-- Indicator -->
+  <div class="mx-auto flex max-w-[640px] items-center gap-6 px-4 pb-16 text-[13px] leading-[1.4] md:px-0 md:pb-20">
+    <span class="tabular-nums"><span id="sq-current">01</span> / {pad(total)}</span>
+    <div class="relative h-px flex-1 bg-separator md:max-w-[392px]">
+      <div id="sq-bar" class="absolute inset-y-0 left-0 bg-label transition-[left] duration-300" style={`width:${100 / Math.max(total, 1)}%`}></div>
+    </div>
+    <span id="sq-caption" class="caps hidden text-secondary md:inline">{sideQuests[0] && `${sideQuests[0].location} · ${sideQuests[0].month}`}</span>
   </div>
-  <script>
-    const strip = document.getElementById('strip')!;
-    const cur = document.getElementById('sq-current')!;
-    const bar = document.getElementById('sq-bar')!;
-    const items = strip.children.length;
-    strip.addEventListener('scroll', () => {
-      const max = strip.scrollWidth - strip.clientWidth;
-      const i = max > 0 ? Math.round((strip.scrollLeft / max) * (items - 1)) : 0;
-      cur.textContent = String(i + 1).padStart(2, '0');
-      bar.style.width = `${((i + 1) / items) * 100}%`;
-    }, { passive: true });
-  </script>
 </Base>
+
+<script>
+  const strip = document.getElementById('strip')!;
+  const cards = [...strip.children] as HTMLElement[];
+  const cur = document.getElementById('sq-current')!;
+  const bar = document.getElementById('sq-bar')!;
+  const cap = document.getElementById('sq-caption')!;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
+    const left = strip.getBoundingClientRect().left + parseFloat(getComputedStyle(strip).paddingLeft);
+    let i = 0, best = Infinity;
+    cards.forEach((c, k) => { const d = Math.abs(c.getBoundingClientRect().left - left); if (d < best) { best = d; i = k; } });
+    if (atEnd) i = cards.length - 1;
+    cur.textContent = String(i + 1).padStart(2, '0');
+    bar.style.left = `${(i / cards.length) * 100}%`;
+    cap.textContent = cards[i]?.dataset.caption ?? '';
+  };
+  strip.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+</script>

@@ -4,21 +4,47 @@ import { z } from 'astro/zod';
 
 const projects = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/projects' }),
-  schema: ({ image }) =>
-    z.object({
+  schema: ({ image }) => {
+    // One image/video slot. Leave src/video empty to show a gray placeholder with the label.
+    const media = z.object({
+      label: z.string(),
+      src: image().optional(),
+      video: z.string().optional(), // path in /public, e.g. /video/meridian-01.mp4
+      alt: z.string().optional(),
+    });
+    const collapse = z.object({ show: z.number(), noun: z.string() }).optional();
+    const block = z.object({
+      p: z.string().optional(),
+      sub: z.string().optional(),
+      index: z.string().optional(), // short label for the contents index
+      quote: z.string().optional(),
+      stats: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
+      sources: z.string().optional(),
+      list: z.array(z.object({ label: z.string(), text: z.string() })).optional(),
+      takeaways: z.array(z.object({ title: z.string(), text: z.string() })).optional(),
+      bullets: z.array(z.string()).optional(),
+      media: z.array(media).optional(),
+      film: z.boolean().optional(),
+      collapse, // mobile only: show the first N, then "Show all"
+    });
+    return z.object({
       title: z.string(),
-      order: z.number(),            // position on the homepage
-      kicker: z.string(),           // e.g. "Narration and Game Design"
-      tags: z.array(z.string()),    // homepage pills
+      order: z.number(),
+      kicker: z.string(),
       award: z.string().optional(),
+      tags: z.array(z.string()),
       role: z.array(z.string()),
-      timeline: z.string(),
+      timeline: z.array(z.string()),
       tools: z.array(z.string()),
-      teamSize: z.number(),         // shown as "Team of N"
+      teamSize: z.number(),
       cover: image(),
       coverAlt: z.string(),
+      preview: z.string().optional(), // looping clip for the hover preview / grid card
       filmUrl: z.string().url().optional(),
-    }),
+      glance: z.object({ problem: z.string(), role: z.string(), outcome: z.string() }),
+      sections: z.array(z.object({ title: z.string(), blocks: z.array(block) })),
+    });
+  },
 });
 
 export const collections = { projects };
