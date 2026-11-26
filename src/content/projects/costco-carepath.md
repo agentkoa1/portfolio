@@ -8,7 +8,6 @@ role: [Project Manager, Editor, 2D Animator]
 timeline: [4 weeks]
 tools: [Figma, Figma animation, Illustrator]
 teamSize: 6
-cover: ../../assets/work/costco-carepath/cover.jpg
 coverAlt: Costco CarePath film cover
 # filmUrl: pending
 glance:

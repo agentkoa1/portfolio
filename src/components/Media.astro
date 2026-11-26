@@ -15,7 +15,7 @@ const { label, src, video, alt, class: cls = '', sizes = '(min-width: 768px) 640
 ---
 <div class:list={['relative overflow-hidden bg-placeholder', radius, cls]} style={vt ? `view-transition-name:${vt};view-transition-class:cover` : undefined}>
   {video ? (
-    <video src={video} autoplay muted loop playsinline preload="metadata" aria-label={alt ?? label} class="absolute inset-0 size-full object-cover"></video>
+    <video src={video} poster={src?.src} autoplay muted loop playsinline preload="metadata" aria-label={alt ?? label} class="absolute inset-0 size-full object-cover"></video>
   ) : src ? (
     <Image src={src} alt={alt ?? label} widths={[400, 800, 1280]} sizes={sizes} class="absolute inset-0 size-full object-cover" />
   ) : (

@@ -1,8 +1,11 @@
 ---
 import Media from './Media.astro';
 import { slug } from '../lib/slug';
-interface Props { blocks: any[]; filmUrl?: string }
-const { blocks, filmUrl } = Astro.props;
+import { findMedia } from '../lib/media';
+interface Props { blocks: any[]; filmUrl?: string; project: string }
+const { blocks: raw, filmUrl, project } = Astro.props;
+// Fill each media slot from src/assets/work/<project>/ unless the content file names a file itself.
+const blocks = raw.map((b) => b.media ? { ...b, media: b.media.map((m: any) => (m.src || m.video ? m : { ...m, ...findMedia(project, m.label) })) } : b);
 
 // Merge consecutive media rows: desktop shows them as rows, mobile as one swipe strip.
 type Group = { kind: 'media'; rows: any[][] } | { kind: 'block'; b: any };

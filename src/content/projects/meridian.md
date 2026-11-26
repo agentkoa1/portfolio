@@ -7,7 +7,6 @@ role: [Editor, Motion Designer, Art Director]
 timeline: [FigBuild 2026, 3.5 days]
 tools: [Figma Make, Figma Design, Figma Slides, After Effects, Premiere Pro]
 teamSize: 4
-cover: ../../assets/work/meridian/cover.jpg
 coverAlt: Meridian film cover
 # filmUrl: pending
 glance:

@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Media from '../../components/Media.astro';
 import Blocks from '../../components/Blocks.astro';
 import { slug } from '../../lib/slug';
+import { findMedia } from '../../lib/media';
 
 export async function getStaticPaths() {
   const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -12,6 +13,7 @@ export async function getStaticPaths() {
 const { project, next } = Astro.props;
 const d = project.data;
 const pad = (n: number) => String(n).padStart(2, '0');
+const cover = findMedia(project.id, 'cover');
 
 // Contents index: numbered sections + the sub-topics marked with `index:`.
 const index = d.sections.flatMap((s, i) => [
@@ -88,7 +90,7 @@ const glance = [
       </nav>
 
       <div class="mx-auto max-w-[640px] px-4 pt-8 pb-16 md:px-0 md:pt-10">
-        <Media label="Project cover" src={d.cover} alt={d.coverAlt} vt={`cover-${project.id}`} class="aspect-video" />
+        <Media label="Project cover" src={cover.src ?? d.cover} video={cover.video} alt={d.coverAlt} vt={`cover-${project.id}`} class="aspect-video" />
         <div id="content" class="mt-12 space-y-12 md:space-y-16">
           {d.sections.map((s, i) => (
             <section id={slug(s.title)} data-index-target={slug(s.title)} data-title={`${pad(i + 1)}  ${s.title}`} data-reveal class="scroll-mt-32 space-y-4 md:scroll-mt-[120px]">
@@ -96,7 +98,7 @@ const glance = [
                 <span class="font-medium text-secondary">{pad(i + 1)}</span>
                 <span class="font-semibold">{s.title}</span>
               </h2>
-              <Blocks blocks={s.blocks} filmUrl={d.filmUrl} />
+              <Blocks blocks={s.blocks} filmUrl={d.filmUrl} project={project.id} />
             </section>
           ))}
         </div>

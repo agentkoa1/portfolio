@@ -37,9 +37,9 @@ const projects = defineCollection({
       timeline: z.array(z.string()),
       tools: z.array(z.string()),
       teamSize: z.number(),
-      cover: image(),
+      cover: image().optional(), // or just drop cover.jpg into the project folder
       coverAlt: z.string(),
-      preview: z.string().optional(), // looping clip for the hover preview / grid card
+      preview: z.string().optional(), // or drop preview.mp4 into the project folder
       filmUrl: z.string().url().optional(),
       glance: z.object({ problem: z.string(), role: z.string(), outcome: z.string() }),
       sections: z.array(z.object({ title: z.string(), blocks: z.array(block) })),
