@@ -56,10 +56,10 @@ const tags = (t: string[]) => t.join(' | ');
       </ul>
 
       <!-- Hover preview (desktop list view, wide screens) -->
-      <div class="pointer-events-none absolute top-0 left-[calc(100%+12px)] hidden xl:group-data-[view=list]/works:block" aria-hidden="true">
+      <div class="pointer-events-none absolute top-0 left-[calc(100%+40px)] hidden xl:group-data-[view=list]/works:block" aria-hidden="true">
         {projects.map((p) => (
-          <div data-preview={p.id} class="absolute top-0 w-[160px] opacity-0 transition-[opacity,transform] duration-200">
-            <Media label="Video preview" src={p.data.cover} video={p.data.preview} sizes="160px" class="aspect-[16/10] border border-separator" radius="rounded-lg" />
+          <div data-preview={p.id} class="absolute top-0 w-[240px] opacity-0 transition-[opacity,transform] duration-200">
+            <Media label="Video preview" src={p.data.cover} video={p.data.preview} sizes="240px" class="aspect-[240/150] border border-separator" radius="rounded-lg" />
           </div>
         ))}
       </div>
@@ -105,7 +105,7 @@ document.addEventListener('astro:page-load', () => {
     const preview = works.querySelector<HTMLElement>(`[data-preview="${row.dataset.row}"]`)!;
     const show = (on: boolean) => {
       if (works.dataset.view !== 'list') return;
-      const top = row.offsetTop + row.offsetHeight / 2 - 50;
+      const top = row.offsetTop + row.offsetHeight / 2 - 75;
       preview.style.top = `${top}px`;
       preview.style.opacity = on ? '1' : '0';
       preview.style.transform = on ? 'translateX(0)' : 'translateX(-6px)';
