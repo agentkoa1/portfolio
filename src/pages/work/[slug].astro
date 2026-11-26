@@ -32,7 +32,7 @@ const glance = [
 ---
 <Base title={d.title} description={d.glance.problem}>
   <!-- Mobile section bar -->
-  <div id="section-bar" class="sticky top-0 z-30 border-b border-separator bg-bg/95 backdrop-blur md:hidden">
+  <div id="section-bar" class="sticky top-0 z-30 -mt-16 pt-16 border-b border-separator bg-bg/95 backdrop-blur md:hidden">
     <details class="group/bar">
       <summary class="flex h-11 cursor-pointer list-none items-center justify-between px-4 [&::-webkit-details-marker]:hidden">
         <span class="caps text-[13px] leading-[1.4]" data-bar-current>01&nbsp;&nbsp;{d.sections[0].title}</span>
@@ -75,11 +75,11 @@ const glance = [
 
     <div class="relative">
       <!-- Desktop contents index (left margin) -->
-      <nav class="absolute inset-y-0 left-[calc(50%-600px)] hidden w-[170px] xl:block" aria-label="Contents">
-        <ol class="sticky top-24">
+      <nav class="absolute inset-y-0 left-4 hidden w-[140px] xl:block" aria-label="Contents">
+        <ol class="sticky top-[120px]">
           {index.map((it) => (
             <li>
-              <a href={`#${it.id}`} data-index-link={it.id} class:list={['caps flex py-2 text-[13px] leading-[1.4] text-secondary transition-colors hover:text-label data-[active]:text-label', it.sub && 'pl-8']}>
+              <a href={`#${it.id}`} data-index-link={it.id} class:list={['caps flex py-1.5 text-[13px] leading-[1.4] text-secondary transition-colors hover:text-label data-[active]:text-label', it.sub && 'pl-8']}>
                 {it.num && <span class="w-8 shrink-0">{it.num}</span>}{it.label}
               </a>
             </li>
@@ -91,7 +91,7 @@ const glance = [
         <Media label="Project cover" src={d.cover} alt={d.coverAlt} vt={`cover-${project.id}`} class="aspect-video" />
         <div id="content" class="mt-12 space-y-12 md:space-y-16">
           {d.sections.map((s, i) => (
-            <section id={slug(s.title)} data-index-target={slug(s.title)} data-title={`${pad(i + 1)}  ${s.title}`} data-reveal class="scroll-mt-20 space-y-4">
+            <section id={slug(s.title)} data-index-target={slug(s.title)} data-title={`${pad(i + 1)}  ${s.title}`} data-reveal class="scroll-mt-32 space-y-4 md:scroll-mt-[120px]">
               <h2 class="flex gap-2 text-[20px] leading-[1.5]">
                 <span class="font-medium text-secondary">{pad(i + 1)}</span>
                 <span class="font-semibold">{s.title}</span>

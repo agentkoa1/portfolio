@@ -46,7 +46,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <button type="button" data-show-all class="mt-4 text-[15px] leading-[1.4] md:hidden group-data-[open]/c:hidden">Show all {items.length} {c.noun} ↓</button>
   );
   if (b.p) return <p class={body}>{b.p}</p>;
-  if (b.sub) return <h3 id={slug(b.sub)} data-index-target={b.index ? slug(b.sub) : undefined} class="scroll-mt-24 pt-2 text-[15px] leading-[1.5] font-semibold">{b.sub}</h3>;
+  if (b.sub) return <h3 id={slug(b.sub)} data-index-target={b.index ? slug(b.sub) : undefined} class="scroll-mt-32 pt-2 md:scroll-mt-[120px] text-[15px] leading-[1.5] font-semibold">{b.sub}</h3>;
   if (b.quote) return <blockquote class="my-2 border-l-2 border-label py-1 pl-4 text-[17px] leading-[1.45] md:text-[20px]">{b.quote}</blockquote>;
   if (b.sources) return <p class="-mt-2 text-[12px] leading-[1.5] text-secondary">{b.sources}</p>;
   if (b.film) return filmUrl ? <p><a href={filmUrl} target="_blank" rel="noopener" class="text-[15px] leading-[1.5] underline underline-offset-4 hover:no-underline">Watch the film ↗</a></p> : null;

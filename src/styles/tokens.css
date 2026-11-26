@@ -6,6 +6,10 @@
   --secondary-label: #3C3C43;
   --placeholder: #E5E5EA;
   --separator: #D1D1D6;
+  /* Island nav + content sheet (draft high-fi, 2026-11-26) */
+  --island-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --sheet-stroke: rgba(0, 0, 0, 0.5);
+  --sheet-shadow: 0 10px 4px 5px rgba(0, 0, 0, 0.13);
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -14,5 +18,8 @@
   --secondary-label: #EBEBF5;
   --placeholder: #2C2C2E;
   --separator: #38383A;
+  --island-shadow: 0 14px 24px rgba(205, 202, 202, 0.10);
+  --sheet-stroke: #9D9D9D;
+  --sheet-shadow: 0 10px 4px 5px rgba(255, 255, 255, 0.28);
   color-scheme: dark;
 }

@@ -1,15 +1,28 @@
 ---
 import Icon from './Icon.astro';
+// Floating island nav, pinned top center (Figma: draft high-fi, "Island nav" frames).
+const path = Astro.url.pathname;
+const links = [
+  { label: 'Work', href: '/#work', current: path === '/' || path.startsWith('/work') },
+  { label: 'Side Quests', href: '/side-quests', current: path.startsWith('/side-quests') },
+  { label: 'Resume', href: '/resume.pdf', current: false },
+];
 ---
-<nav transition:name="site-nav" class="mx-auto max-w-[640px] px-4 pt-8 pb-6 md:px-0 md:pt-14 md:pb-[51px]" aria-label="Main">
-  <a href="/" class="text-[17px] leading-[1.4] font-medium">August Othanavathakit</a>
-  <div class="mt-2 flex items-center gap-4 text-[15px] leading-[1.4] text-secondary md:gap-5">
-    <a href="/#work" class="transition-colors hover:text-label">Work</a>
-    <a href="/side-quests" class="transition-colors hover:text-label">Side Quests</a>
-    <a href="/resume.pdf" class="transition-colors hover:text-label">Resume</a>
-    <button type="button" data-theme-toggle class="-my-3 -mr-3 grid size-11 place-items-center text-label" aria-label="Switch to dark mode">
+<header transition:name="site-nav" class="pointer-events-none fixed inset-x-0 top-3 z-40 flex justify-center px-4 md:top-4">
+  <nav aria-label="Main" class="island pointer-events-auto flex h-11 items-center gap-2 rounded-[22px] border-[0.5px] border-separator bg-bg pr-0.5 pl-4 md:h-[61px] md:gap-4 md:pr-2 md:pl-5">
+    <a href="/" class="text-[14px] leading-[1.4] font-medium whitespace-nowrap md:text-[15px]">
+      <span class="md:hidden">August</span><span class="hidden md:inline">August O.</span>
+    </a>
+    <span class="h-4 w-px bg-separator" aria-hidden="true"></span>
+    <div class="flex items-center md:gap-0.5">
+      {links.map((l) => (
+        <a href={l.href} aria-current={l.current ? 'page' : undefined}
+          class="rounded-2xl px-1.5 py-[5px] text-[14px] leading-[1.4] whitespace-nowrap text-secondary transition-colors hover:text-label aria-[current=page]:bg-placeholder aria-[current=page]:text-label md:px-3 md:text-[15px]">{l.label}</a>
+      ))}
+    </div>
+    <button type="button" data-theme-toggle class="grid size-10 shrink-0 place-items-center text-label md:size-11" aria-label="Switch to dark mode">
       <Icon name="moon" class="dark:hidden" />
       <Icon name="sun" class="hidden dark:block" />
     </button>
-  </div>
-</nav>
+  </nav>
+</header>
