@@ -49,7 +49,7 @@ sections:
       - p: >-
           As art director, I set the visual direction for the characters and components. We gave the characters
           slightly unhinged expressions, which is where their distinct, expressive faces come from.
-      - media: [{ label: Instruction manual, file: event-space-and-icon-legend }]
+      - media: [{ label: Instruction manual }]
       - p: Here are some character and activity cards that I designed.
       - media: [{ label: Character cards }, { label: Activity cards }]
       - sub: Event space legend
