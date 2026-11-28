@@ -9,7 +9,7 @@ timeline: [4 weeks]
 tools: [Figma, Figma animation, Illustrator]
 teamSize: 6
 coverAlt: Costco CarePath film cover
-# filmUrl: pending
+filmUrl: https://youtu.be/DlpXTpmlS7U
 glance:
   problem: Pharmacy support stops at the counter, and 1 in 3 patients with chronic disease stop a new medication within 10 days.
   role: Project management, film editing and 2D animation.

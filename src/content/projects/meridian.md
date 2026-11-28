@@ -8,7 +8,7 @@ timeline: [FigBuild 2026, 3.5 days]
 tools: [Figma Make, Figma Design, Figma Slides, After Effects, Premiere Pro]
 teamSize: 4
 coverAlt: Meridian film cover
-# filmUrl: pending
+filmUrl: https://youtu.be/kSf7biV8_j4
 glance:
   problem: Flow state is sport’s most powerful performance tool, and the one athletes can’t control.
   role: Editing, motion design and art direction.
