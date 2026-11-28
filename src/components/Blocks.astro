@@ -5,7 +5,7 @@ import { findMedia } from '../lib/media';
 interface Props { blocks: any[]; filmUrl?: string; project: string }
 const { blocks: raw, filmUrl, project } = Astro.props;
 // Fill each media slot from src/assets/work/<project>/ unless the content file names a file itself.
-const blocks = raw.map((b) => b.media ? { ...b, media: b.media.map((m: any) => (m.src || m.video ? m : { ...m, ...findMedia(project, m.label) })) } : b);
+const blocks = raw.map((b) => b.media ? { ...b, media: b.media.map((m: any) => (m.src || m.video ? m : { ...m, ...findMedia(project, m.file ?? m.label) })) } : b);
 
 // Merge consecutive media rows: desktop shows them as rows, mobile as one swipe strip.
 type Group = { kind: 'media'; rows: any[][] } | { kind: 'block'; b: any };
@@ -17,6 +17,8 @@ for (const b of blocks) {
 }
 const body = 'text-[15px] leading-[1.65] text-secondary md:text-[17px]';
 const pad = (n: number) => String(n).padStart(2, '0');
+// Event-space icon sizes (from Figma); anything else is a 42px tile.
+const iconSize: Record<string, [number, number]> = { 'start.png': [80, 44], 'pass.png': [72, 74] };
 ---
 {groups.map((g) => {
   if (g.kind === 'media') {
@@ -69,7 +71,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
         {b.list.map((it: any, i: number) => (
           <div class={hide(i)}>
             <dt class="caps text-[13px] leading-[1.5] font-medium">{it.label}</dt>
-            <dd class="mt-0.5 text-[15px] leading-[1.6] text-secondary">{it.text}</dd>
+            {it.icons ? (
+              <dd class="mt-1 flex items-start gap-4">
+                <span class="flex shrink-0 items-start gap-1">
+                  {it.icons.map((ic: string) => {
+                    const [w, h] = iconSize[ic] ?? [43, 43];
+                    return <img src={`/legend/${ic}`} width={w} height={h} alt="" loading="lazy" decoding="async" />;
+                  })}
+                </span>
+                <span class="min-w-0 text-[15px] leading-[1.6] text-secondary">{it.text}</span>
+              </dd>
+            ) : (
+              <dd class="mt-0.5 text-[15px] leading-[1.6] text-secondary">{it.text}</dd>
+            )}
           </div>
         ))}
       </dl>

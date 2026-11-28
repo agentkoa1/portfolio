@@ -1,0 +1,26 @@
+<svg width="43" height="43" viewBox="0 0 43 43" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g filter="url(#f)">
+<rect x="0.690031" y="0.690031" width="40.4592" height="40.4592" rx="2.76013" fill="#FFE261" stroke-width="1.38006" stroke="black"/>
+<path d="M26.4209 17.2031C24.1985 13.1853 18.3745 13.2018 15.6468 17.0904M15.4203 14.6714L15.6468 17.0904L17.9353 17.2015" stroke-width="1.11118" stroke-linecap="round" stroke="#FF8D01"/>
+<path d="M15.5312 25.2993C18.3286 28.7978 23.0122 29.3307 26.0905 25.7124M26.0905 28.1426L26.0905 25.7124L23.8223 25.3883" stroke-width="1.11118" stroke-linecap="round" stroke="#FF8D01"/>
+<use xlink:href="#s0" fill="#FF8D01"/>
+<mask id="s1" fill="white"><use xlink:href="#s0"/></mask>
+<path d="M26.758 20.1665C26.758 20.1665 26.2421 19.0555 25.3004 19.0745C24.7044 19.0864 24.2921 19.3687 24.1273 20.1193C23.7522 21.8282 26.5585 23.8822 26.5585 23.8822C26.6841 24.0267 29.8029 21.9165 29.3886 20.2263C29.232 19.5877 28.7554 19.2115 28.0376 19.2214C27.2866 19.2318 26.758 20.1665 26.758 20.1665Z" stroke-width="0.422537" stroke="#FF8D01" mask="url(#s1)"/>
+<use xlink:href="#s2" fill="#FF8D01"/>
+<mask id="s3" fill="white"><use xlink:href="#s2"/></mask>
+<path d="M14.9777 19.9443C14.9777 19.9443 14.4619 18.8334 13.5201 18.8523C12.9242 18.8643 12.5118 19.1465 12.347 19.8971C11.9719 21.606 14.7782 23.66 14.7782 23.66C14.9038 23.8046 18.0226 21.6944 17.6083 20.0041C17.4517 19.3655 16.9751 18.9894 16.2573 18.9993C15.5063 19.0096 14.9777 19.9443 14.9777 19.9443Z" stroke-width="0.422537" stroke="#FF8D01" mask="url(#s3)"/>
+</g>
+<defs>
+<filter id="f" x="0" y="0" width="42.9327" height="42.9332" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="1.09384" dy="1.09384"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="s"/>
+<feBlend mode="normal" in="SourceGraphic" in2="s" result="shape"/>
+</filter>
+<path id="s0" d="M26.758 20.1665C26.758 20.1665 27.2866 19.2318 28.0376 19.2214C28.7554 19.2115 29.232 19.5877 29.3886 20.2263C29.8029 21.9165 26.6841 24.0267 26.5585 23.8822C26.5585 23.8822 23.7522 21.8282 24.1273 20.1193C24.2921 19.3687 24.7044 19.0864 25.3004 19.0745C26.2421 19.0555 26.758 20.1665 26.758 20.1665Z"/>
+<path id="s2" d="M14.9777 19.9443C14.9777 19.9443 15.5063 19.0096 16.2573 18.9993C16.9751 18.9894 17.4517 19.3655 17.6083 20.0041C18.0226 21.6944 14.9038 23.8046 14.7782 23.66C14.7782 23.66 11.9719 21.606 12.347 19.8971C12.5118 19.1465 12.9242 18.8643 13.5201 18.8523C14.4619 18.8334 14.9777 19.9443 14.9777 19.9443Z"/>
+</defs>
+</svg>

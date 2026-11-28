@@ -8,6 +8,7 @@ const projects = defineCollection({
     // One image/video slot. Leave src/video empty to show a gray placeholder with the label.
     const media = z.object({
       label: z.string(),
+      file: z.string().optional(), // file name to look for, when it differs from the label
       src: image().optional(),
       video: z.string().optional(), // path in /public, e.g. /video/meridian-01.mp4
       alt: z.string().optional(),
@@ -20,7 +21,7 @@ const projects = defineCollection({
       quote: z.string().optional(),
       stats: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
       sources: z.string().optional(),
-      list: z.array(z.object({ label: z.string(), text: z.string() })).optional(),
+      list: z.array(z.object({ label: z.string(), text: z.string(), icons: z.array(z.string()).optional() })).optional(), // icons: files in public/legend/
       takeaways: z.array(z.object({ title: z.string(), text: z.string() })).optional(),
       bullets: z.array(z.string()).optional(),
       media: z.array(media).optional(),

@@ -12,14 +12,16 @@ Image (`.jpg` `.png` `.webp`) or video (`.mp4`) both work. If you add a video **
 ## Case study slots (in page order)
 The `NN-` number is only for sorting in Finder. `board-game-map.jpg` works too.
 
-| Section | Slot | File name |
-|---|---|---|
-| Concept | Board game map | `01-board-game-map.jpg` or `.mp4` |
-| Design Direction | Character cards | `02-character-cards.jpg` or `.mp4` |
-| Design Direction | Activity cards | `03-activity-cards.jpg` or `.mp4` |
-| Design Direction | Event space and icon legend | `04-event-space-and-icon-legend.jpg` or `.mp4` |
-| Challenge | Manual instruction | `05-manual-instruction.jpg` or `.mp4` |
-| Challenge | Key shots from the film | `06-key-shots-from-the-film.jpg` or `.mp4` |
+| Section | Slot | Size | File name |
+|---|---|---|---|
+| Concept | Board game map | Full | `01-board-game-map.jpg` or `.mp4` |
+| Challenge | Video of demo game play | Full | `02-video-of-demo-game-play.jpg` or `.mp4` |
+| Challenge | Process board | Pair | `03-process-board.jpg` or `.mp4` |
+| Challenge | Key shots from the film | Pair | `04-key-shots-from-the-film.jpg` or `.mp4` |
+| Design Direction | Instruction manual | Full | `05-event-space-and-icon-legend.jpg` or `.mp4` |
+| Design Direction | Character cards | Pair | `06-character-cards.jpg` or `.mp4` |
+| Design Direction | Activity cards | Pair | `07-activity-cards.jpg` or `.mp4` |
+| Design Direction | Key shots from the film | Full | `08-film-key-shots.jpg` or `.mp4` |
 
 ## Export settings
 - Images: 1280px wide, JPG, under ~3MB. Covers are 16:10 (1280×800).

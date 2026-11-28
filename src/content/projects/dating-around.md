@@ -36,34 +36,36 @@ sections:
           We started with one idea: tell the story through a classic tabletop board game. Rather than matching at
           random, each player works toward specific criteria on their Masterlist cards.
       - media: [{ label: Board game map }]
+  - title: Challenge
+    blocks:
+      - media: [{ label: Video of demo game play }]
+      - p: >-
+          The biggest challenge for me was onboarding players in under three minutes without overwhelming them. As
+          motion designer and strategist, I knew many players learn better by watching and listening than by
+          reading. So during testing, we put ourselves in the players’ seats to find where friction appeared.
+      - media: [{ label: Process board }, { label: Key shots from the film }]
   - title: Design Direction
     blocks:
       - p: >-
           As art director, I set the visual direction for the characters and components. We gave the characters
           slightly unhinged expressions, which is where their distinct, expressive faces come from.
+      - media: [{ label: Instruction manual, file: event-space-and-icon-legend }]
       - p: Here are some character and activity cards that I designed.
       - media: [{ label: Character cards }, { label: Activity cards }]
       - sub: Event space legend
         index: Event spaces
       - p: Event spaces add a competitive edge as players race to complete all 4 dates. Some help you; others set you back.
       - list:
-          - { label: Start / Halfway, text: "We know that Dating Around can be exhausting. Just for passing either the starting space or the halfway checkpoint, players receive a Character card!" }
-          - { label: Blank space, text: "Nothing special happens here. You don’t gain nor do you lose anything. Hopefully you land on something better next time!" }
-          - { label: Change community activity card, text: "This is your chance to change the playing field for anyone eyeing an activity card in the middle of the board. Swap an activity card currently on the board of your choosing with the top card on the activity card pile." }
-          - { label: Someone loses a character card, text: "Get ready to cockblock someone before they even have the chance to get to know their date. Choose a player. They must discard one of their character cards." }
-          - { label: Swap a character card, text: "Choose one of your current character cards and either swap it with another players character card or with one from the pile." }
-          - { label: Swap a Masterlist card, text: "Swap one of your current Masterlist cards with another players Masterlist Card or with one from the pile." }
-          - { label: Gain a character card, text: "Looks like you turned on the charm! Select the top card off the Character card pile to obtain another potential date!" }
-          - { label: Someone loses a turn, text: "Choose a player who has to skip their next turn." }
+          - { label: Start / Halfway, icons: [start.png, pass.png], text: "We know that Dating Around can be exhausting. Just for passing either the starting space or the halfway checkpoint, players receive a Character card!" }
+          - { label: Blank space, icons: [blank.svg], text: "Nothing special happens here. You don’t gain nor do you lose anything. Hopefully you land on something better next time!" }
+          - { label: Change community activity card, icons: [change-activity.svg], text: "This is your chance to change the playing field for anyone eyeing an activity card in the middle of the board. Swap an activity card currently on the board of your choosing with the top card on the activity card pile." }
+          - { label: Someone loses a character card, icons: [lose-character.svg], text: "Get ready to cockblock someone before they even have the chance to get to know their date. Choose a player. They must discard one of their character cards." }
+          - { label: Swap a character card, icons: [swap-character.svg], text: "Choose one of your current character cards and either swap it with another players character card or with one from the pile." }
+          - { label: Swap a Masterlist card, icons: [swap-masterlist.svg], text: "Swap one of your current Masterlist cards with another players Masterlist Card or with one from the pile." }
+          - { label: Gain a character card, icons: [gain-character.svg], text: "Looks like you turned on the charm! Select the top card off the Character card pile to obtain another potential date!" }
+          - { label: Someone loses a turn, icons: [lose-turn.svg], text: "Choose a player who has to skip their next turn." }
         collapse: { show: 3, noun: event spaces }
-      - media: [{ label: Event space and icon legend }]
-  - title: Challenge
-    blocks:
-      - p: >-
-          The biggest challenge for me was onboarding players in under three minutes without overwhelming them. As
-          motion designer and strategist, I knew many players learn better by watching and listening than by
-          reading. So during testing, we put ourselves in the players’ seats to find where friction appeared.
-      - media: [{ label: Manual instruction }, { label: Key shots from the film }]
+      - media: [{ label: Key shots from the film, file: film-key-shots }]
       - film: true
   - title: Key Takeaways
     blocks:
