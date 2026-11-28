@@ -22,6 +22,10 @@ The `NN-` number is only for sorting in Finder. `board-game-map.jpg` works too.
 | Design Direction | Character cards | Pair | `06-character-cards.jpg` or `.mp4` |
 | Design Direction | Activity cards | Pair | `07-activity-cards.jpg` or `.mp4` |
 | Design Direction | Key shots from the film | Full | `08-film-key-shots.jpg` or `.mp4` |
+| Playtest & Packaging | Playtest 1 | Pair | `09-playtest-1.jpg` or `.mp4` |
+| Playtest & Packaging | Playtest 2 | Pair | `10-playtest-2.jpg` or `.mp4` |
+| Playtest & Packaging | Package 1 | Pair | `11-package-1.jpg` or `.mp4` |
+| Playtest & Packaging | Package 2 | Pair | `12-package-2.jpg` or `.mp4` |
 
 ## Export settings
 - Images: 1280px wide, JPG, under ~3MB. Covers are 16:10 (1280×800).

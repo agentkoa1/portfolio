@@ -67,6 +67,14 @@ sections:
         collapse: { show: 3, noun: event spaces }
       - media: [{ label: Key shots from the film, file: film-key-shots }]
       - film: true
+  - title: Playtest & Packaging
+    blocks:
+      - p: >-
+          Once the digital design was done, we moved on to the physical build. We produced the game and brought it
+          to playtests, so people could sit down and play it for themselves.
+      - p: Thinking about sustainability, we then adapted the concept into a physical board game package.
+      - media: [{ label: Playtest 1 }, { label: Playtest 2 }]
+      - media: [{ label: Package 1 }, { label: Package 2 }]
   - title: Key Takeaways
     blocks:
       - takeaways:
