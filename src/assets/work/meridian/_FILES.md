@@ -17,6 +17,7 @@ The `NN-` number is only for sorting in Finder. `board-game-map.jpg` works too.
 | Overview · flipper (Full 640×360 → 1280×720) | Skiing | `001-skiing.jpg` or `.mp4` |
 | Overview · flipper | Trail running | `001-trail-running.jpg` or `.mp4` |
 | Overview · flipper | Full frame (same file as below) | `05-full-frame.mp4` |
+| Product | Product (top of section) | `01-product.jpg` |
 | Product | Initializing flow state | `01-initializing-flow-state.jpg` or `.mp4` |
 | Product · flipper (Full 640×360 → 1280×720) | BPM error | `02-bpm-error.jpg` or `.mp4` |
 | Product · flipper | Speed error | `03-speed-error.jpg` or `.mp4` |

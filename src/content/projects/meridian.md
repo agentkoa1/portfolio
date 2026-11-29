@@ -47,6 +47,7 @@ sections:
           When her heart rate climbs on a tempo run, anxiety follows, her form suffers and her pace drops.
   - title: Product
     blocks:
+      - media: [{ label: Product }]
       - p: >-
           Meridian is a speculative AR wearable: performance sunglasses with biosensors in the arms that passively
           read brainwave activity, stress chemistry and physiological signals in real time. The interface follows
