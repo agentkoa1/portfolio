@@ -27,6 +27,7 @@ sections:
       - p: >-
           We had 3.5 days to launch the whole project. It had to be built in Figma Make or Figma Design and presented
           in Figma Slides, and we were encouraged to prototype with AI in Figma Make to cut down minor friction.
+      - stack: [{ label: Skiing }, { label: Trail running }, { label: Full frame }]
   - title: Concept
     blocks:
       - quote: Flow state is the most powerful performance tool in sport. It’s also the only one athletes have zero control over.
