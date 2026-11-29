@@ -76,8 +76,7 @@ const iconSize: Record<string, [number, number]> = { 'start.png': [80, 44], 'pas
       </ul>
       <figcaption class="mt-3 flex items-center justify-between gap-4">
         <p class="text-[13px] leading-[1.4] text-secondary" aria-live="polite">
-          <span data-stack-label class="text-label">{b.stack[0].label}</span>
-          <span class="tabular-nums"> · <span data-stack-index>1</span> / {b.stack.length}</span>
+          <span class="tabular-nums"><span data-stack-index>1</span> / {b.stack.length}</span>
         </p>
         <span class="flex gap-2">
           {[['prev', 'Previous stage', 'M15 6l-6 6 6 6'], ['next', 'Next stage', 'M9 6l6 6-6 6']].map(([dir, name, d]) => (

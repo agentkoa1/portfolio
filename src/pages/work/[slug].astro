@@ -131,7 +131,6 @@ document.addEventListener('astro:page-load', () => {
   document.querySelectorAll<HTMLElement>('[data-stack]').forEach((fig) => {
     const track = fig.querySelector<HTMLElement>('[data-stack-track]')!;
     const slides = [...track.children] as HTMLElement[];
-    const label = fig.querySelector<HTMLElement>('[data-stack-label]')!;
     const index = fig.querySelector<HTMLElement>('[data-stack-index]')!;
     const prev = fig.querySelector<HTMLButtonElement>('[data-stack-btn="prev"]')!;
     const next = fig.querySelector<HTMLButtonElement>('[data-stack-btn="next"]')!;
@@ -140,23 +139,28 @@ document.addEventListener('astro:page-load', () => {
     const show = (i: number) => {
       if (i === cur) return;
       cur = i;
-      label.textContent = slides[i].dataset.label ?? '';
       index.textContent = String(i + 1);
       prev.disabled = i === 0;
       next.disabled = i === slides.length - 1;
       slides.forEach((s, j) => { const v = s.querySelector('video'); if (v) j === i ? v.play().catch(() => {}) : v.pause(); });
     };
-    // Arrows update the caption right away; swipes update it as the frame settles.
-    let busy = 0;
-    const sync = () => { if (!busy && track.clientWidth) show(clamp(Math.round(track.scrollLeft / track.clientWidth))); };
+    // Arrows set the count right away; while their glide runs, scroll events don't override it.
+    // Swipes and trackpad scrolls update the count from the scroll position.
+    let target: number | null = null;
+    const sync = () => {
+      const w = track.clientWidth;
+      if (!w) return;
+      if (target !== null) { if (Math.abs(track.scrollLeft - target * w) > 2) return; target = null; }
+      show(clamp(Math.round(track.scrollLeft / w)));
+    };
     const go = (d: number) => {
       const i = clamp(cur + d);
       const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target = i;
       show(i);
-      clearTimeout(busy);
-      busy = window.setTimeout(() => { busy = 0; sync(); }, smooth ? 600 : 0);
       track.scrollTo({ left: i * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
     };
+    for (const ev of ['pointerdown', 'wheel', 'touchstart'] as const) track.addEventListener(ev, () => (target = null), { passive: true, signal: ac.signal });
     prev.addEventListener('click', () => go(-1), { signal: ac.signal });
     next.addEventListener('click', () => go(1), { signal: ac.signal });
     track.addEventListener('scroll', sync, { passive: true, signal: ac.signal });
