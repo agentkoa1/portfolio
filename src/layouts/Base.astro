@@ -78,7 +78,7 @@ const pageTitle = title ? `${title} — August Othanavathakit` : 'August Othanav
       // Scroll reveals: fade up once as things enter the screen.
       document.addEventListener('astro:page-load', () => {
         label();
-        const els = document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)');
+        const els = document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in), [data-select]:not(.is-in)');
         if (reduced() || !('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-in')); return; }
         const io = new IntersectionObserver((entries) => {
           for (const en of entries) if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }

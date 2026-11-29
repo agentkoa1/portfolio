@@ -25,6 +25,20 @@
 /* ---------- Island nav ---------- */
 .island { box-shadow: var(--island-shadow); }
 
+/* ---------- Quote: selected-text look ---------- */
+/* One gradient laid across all lines (slice), so the sweep runs line by line like a drag-select. */
+.quote-sel {
+  background-image: linear-gradient(var(--select-tint), var(--select-tint));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  padding-block: 0.06em;
+}
+.qh { position: relative; display: inline-block; width: 0; height: 1.15em; vertical-align: -0.2em; }
+.qh::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; border-radius: 1px; background: var(--select-handle); }
+.qh::after { content: ""; position: absolute; left: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--select-handle); }
+.qh-start::after { top: -8px; }
+.qh-end::after { bottom: -8px; }
+
 /* ---------- Motion ---------- */
 @theme { --ease-out-soft: cubic-bezier(0.2, 0, 0, 1); }
 
@@ -37,6 +51,14 @@
     transition-delay: var(--reveal-delay, 0ms);
   }
   .js [data-reveal].is-in { opacity: 1; translate: 0 0; }
+
+  /* Quote: selection sweeps across the text, then the handles land */
+  .js [data-select] .quote-sel { background-size: 0% 100%; transition: background-size 900ms var(--ease-out-soft) 250ms; }
+  .js [data-select] .qh { opacity: 0; scale: 0.6; transition: opacity 250ms ease, scale 300ms var(--ease-out-soft); }
+  .js [data-select] .qh-start { transition-delay: 200ms; }
+  .js [data-select] .qh-end { transition-delay: 1050ms; }
+  .js [data-select].is-in .quote-sel { background-size: 100% 100%; }
+  .js [data-select].is-in .qh { opacity: 1; scale: 1; }
 }
 
 /* Page transitions: shared cover morph keeps its crop */

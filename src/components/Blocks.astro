@@ -52,7 +52,18 @@ const iconSize: Record<string, [number, number]> = { 'start.png': [80, 44], 'pas
   );
   if (b.p) return <p class={body}>{b.p}</p>;
   if (b.sub) return <h3 id={slug(b.sub)} data-index-target={b.index ? slug(b.sub) : undefined} class="scroll-mt-32 pt-2 md:scroll-mt-[120px] text-[15px] leading-[1.5] font-semibold">{b.sub}</h3>;
-  if (b.quote) return <blockquote class="my-2 border-l-2 border-label py-1 pl-4 text-[17px] leading-[1.45] md:text-[20px]">{b.quote}</blockquote>;
+  if (b.quote) {
+    // Selected-text look: first and last words carry the handles and never wrap away from them.
+    const w = b.quote.trim().split(/\s+/);
+    const first = w.shift() ?? '';
+    const last = w.pop();
+    const mid = w.join(' ');
+    return (
+      <blockquote data-select class="quote my-3 text-[17px] leading-[1.6] md:text-[20px]">
+        <span class="quote-sel"><span class="whitespace-nowrap"><span class="qh qh-start" aria-hidden="true"></span>{first}</span>{last ? ` ${mid}${mid ? ' ' : ''}` : ''}{last && <span class="whitespace-nowrap">{last}<span class="qh qh-end" aria-hidden="true"></span></span>}{!last && <span class="qh qh-end" aria-hidden="true"></span>}</span>
+      </blockquote>
+    );
+  }
   if (b.sources) return <p class="-mt-2 text-[12px] leading-[1.5] text-secondary">{b.sources}</p>;
   if (b.film) return filmUrl ? <p><a href={filmUrl} target="_blank" rel="noopener" class="text-[15px] leading-[1.5] underline underline-offset-4 hover:no-underline">Watch the film ↗</a></p> : null;
   if (b.stats) return (

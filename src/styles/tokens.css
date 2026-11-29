@@ -8,6 +8,9 @@
   --separator: #D1D1D6;
   /* Island nav (draft high-fi, 2026-11-26) */
   --island-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  /* Quote selection (iOS system blue) */
+  --select-tint: rgba(0, 122, 255, 0.2);
+  --select-handle: #007AFF;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -17,5 +20,7 @@
   --placeholder: #2C2C2E;
   --separator: #38383A;
   --island-shadow: 0 14px 24px rgba(205, 202, 202, 0.10);
+  --select-tint: rgba(10, 132, 255, 0.36);
+  --select-handle: #0A84FF;
   color-scheme: dark;
 }
