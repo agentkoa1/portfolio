@@ -64,8 +64,7 @@ sections:
           - { title: Dual sense detection, text: "Interoceptive and proprioceptive sensors catch drift and rising stress early." }
         collapse: { show: 2, noun: features }
       - media: [{ label: Initializing flow state }]
-      - media: [{ label: BPM error }, { label: Speed error }]
-      - media: [{ label: Posture error }, { label: Stride error }]
+      - stack: [{ label: BPM error }, { label: Speed error }, { label: Posture error }, { label: Full frame }]
       - sub: Safeguards
       - list:
           - { label: Safety first, text: "AR is always translucent." }

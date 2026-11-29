@@ -5,7 +5,8 @@ import { findMedia } from '../lib/media';
 interface Props { blocks: any[]; filmUrl?: string; project: string }
 const { blocks: raw, filmUrl, project } = Astro.props;
 // Fill each media slot from src/assets/work/<project>/ unless the content file names a file itself.
-const blocks = raw.map((b) => b.media ? { ...b, media: b.media.map((m: any) => (m.src || m.video ? m : { ...m, ...findMedia(project, m.file ?? m.label) })) } : b);
+const fill = (m: any) => (m.src || m.video ? m : { ...m, ...findMedia(project, m.file ?? m.label) });
+const blocks = raw.map((b) => (b.media ? { ...b, media: b.media.map(fill) } : b.stack ? { ...b, stack: b.stack.map(fill) } : b));
 
 // Merge consecutive media rows: desktop shows them as rows, mobile as one swipe strip.
 type Group = { kind: 'media'; rows: any[][] } | { kind: 'block'; b: any };
@@ -64,6 +65,30 @@ const iconSize: Record<string, [number, number]> = { 'start.png': [80, 44], 'pas
       </blockquote>
     );
   }
+  if (b.stack) return (
+    <figure data-stack class="py-2">
+      <ul data-stack-track class="no-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-xl" aria-label="Interface stages">
+        {b.stack.map((m: any, i: number) => (
+          <li class="w-full shrink-0 snap-center" data-label={m.label} aria-label={`${m.label}, ${i + 1} of ${b.stack.length}`}>
+            <Media {...m} class="aspect-video" />
+          </li>
+        ))}
+      </ul>
+      <figcaption class="mt-3 flex items-center justify-between gap-4">
+        <p class="text-[13px] leading-[1.4] text-secondary" aria-live="polite">
+          <span data-stack-label class="text-label">{b.stack[0].label}</span>
+          <span class="tabular-nums"> · <span data-stack-index>1</span> / {b.stack.length}</span>
+        </p>
+        <span class="flex gap-2">
+          {[['prev', 'Previous stage', 'M15 6l-6 6 6 6'], ['next', 'Next stage', 'M9 6l6 6-6 6']].map(([dir, name, d]) => (
+            <button type="button" data-stack-btn={dir} aria-label={name} class="grid size-9 place-items-center rounded-full border-[0.5px] border-separator transition-colors hover:bg-placeholder disabled:pointer-events-none disabled:opacity-30">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>
+            </button>
+          ))}
+        </span>
+      </figcaption>
+    </figure>
+  );
   if (b.sources) return <p class="-mt-2 text-[12px] leading-[1.5] text-secondary">{b.sources}</p>;
   if (b.film) return filmUrl ? <p><a href={filmUrl} target="_blank" rel="noopener" class="text-[15px] leading-[1.5] underline underline-offset-4 hover:no-underline">Watch the film ↗</a></p> : null;
   if (b.stats) return (

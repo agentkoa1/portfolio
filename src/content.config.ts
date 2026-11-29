@@ -25,6 +25,7 @@ const projects = defineCollection({
       takeaways: z.array(z.object({ title: z.string(), text: z.string() })).optional(),
       bullets: z.array(z.string()).optional(),
       media: z.array(media).optional(),
+      stack: z.array(media).optional(), // one Full 16:9 frame, flipped with arrows (swipe on phones)
       film: z.boolean().optional(),
       collapse, // mobile only: show the first N, then "Show all"
     });

@@ -127,6 +127,42 @@ document.addEventListener('astro:page-load', () => {
     btn.addEventListener('click', () => btn.closest<HTMLElement>('[data-collapse]')!.setAttribute('data-open', '')),
   );
 
+  // Stage flipper: arrows step one frame; swipe works natively; caption + videos follow the visible frame
+  document.querySelectorAll<HTMLElement>('[data-stack]').forEach((fig) => {
+    const track = fig.querySelector<HTMLElement>('[data-stack-track]')!;
+    const slides = [...track.children] as HTMLElement[];
+    const label = fig.querySelector<HTMLElement>('[data-stack-label]')!;
+    const index = fig.querySelector<HTMLElement>('[data-stack-index]')!;
+    const prev = fig.querySelector<HTMLButtonElement>('[data-stack-btn="prev"]')!;
+    const next = fig.querySelector<HTMLButtonElement>('[data-stack-btn="next"]')!;
+    let cur = -1;
+    const clamp = (i: number) => Math.min(slides.length - 1, Math.max(0, i));
+    const show = (i: number) => {
+      if (i === cur) return;
+      cur = i;
+      label.textContent = slides[i].dataset.label ?? '';
+      index.textContent = String(i + 1);
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+      slides.forEach((s, j) => { const v = s.querySelector('video'); if (v) j === i ? v.play().catch(() => {}) : v.pause(); });
+    };
+    // Arrows update the caption right away; swipes update it as the frame settles.
+    let busy = 0;
+    const sync = () => { if (!busy && track.clientWidth) show(clamp(Math.round(track.scrollLeft / track.clientWidth))); };
+    const go = (d: number) => {
+      const i = clamp(cur + d);
+      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      show(i);
+      clearTimeout(busy);
+      busy = window.setTimeout(() => { busy = 0; sync(); }, smooth ? 600 : 0);
+      track.scrollTo({ left: i * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+    };
+    prev.addEventListener('click', () => go(-1), { signal: ac.signal });
+    next.addEventListener('click', () => go(1), { signal: ac.signal });
+    track.addEventListener('scroll', sync, { passive: true, signal: ac.signal });
+    show(0);
+  });
+
   // Active section for the contents index + mobile bar
   const targets = [...document.querySelectorAll<HTMLElement>('[data-index-target]')];
   const links = document.querySelectorAll<HTMLElement>('[data-index-link]');

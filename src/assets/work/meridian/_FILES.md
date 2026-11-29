@@ -15,10 +15,10 @@ The `NN-` number is only for sorting in Finder. `board-game-map.jpg` works too.
 | Section | Slot | File name |
 |---|---|---|
 | Product | Initializing flow state | `01-initializing-flow-state.jpg` or `.mp4` |
-| Product | BPM error | `02-bpm-error.jpg` or `.mp4` |
-| Product | Speed error | `03-speed-error.jpg` or `.mp4` |
-| Product | Posture error | `04-posture-error.jpg` or `.mp4` |
-| Product | Stride error | `05-stride-error.jpg` or `.mp4` |
+| Product · flipper (Full 640×360 → 1280×720) | BPM error | `02-bpm-error.jpg` or `.mp4` |
+| Product · flipper | Speed error | `03-speed-error.jpg` or `.mp4` |
+| Product · flipper | Posture error | `04-posture-error.jpg` or `.mp4` |
+| Product · flipper | Full frame | `05-full-frame.jpg` or `.mp4` |
 | Challenge | Key shots from the film | `06-key-shots-from-the-film.jpg` or `.mp4` |
 
 ## Export settings
