@@ -132,6 +132,7 @@ document.addEventListener('astro:page-load', () => {
     const track = fig.querySelector<HTMLElement>('[data-stack-track]')!;
     const slides = [...track.children] as HTMLElement[];
     const index = fig.querySelector<HTMLElement>('[data-stack-index]')!;
+    const captions = [...fig.querySelectorAll<HTMLElement>('[data-stack-caption]')];
     const prev = fig.querySelector<HTMLButtonElement>('[data-stack-btn="prev"]')!;
     const next = fig.querySelector<HTMLButtonElement>('[data-stack-btn="next"]')!;
     let cur = -1;
@@ -140,6 +141,7 @@ document.addEventListener('astro:page-load', () => {
       if (i === cur) return;
       cur = i;
       index.textContent = String(i + 1);
+      captions.forEach((c, j) => { c.classList.toggle('invisible', j !== i); c.classList.toggle('opacity-0', j !== i); });
       prev.disabled = i === 0;
       next.disabled = i === slides.length - 1;
       slides.forEach((s, j) => { const v = s.querySelector('video'); if (v) j === i ? v.play().catch(() => {}) : v.pause(); });

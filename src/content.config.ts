@@ -12,6 +12,7 @@ const projects = defineCollection({
       src: image().optional(),
       video: z.string().optional(), // path in /public, e.g. /video/meridian-01.mp4
       alt: z.string().optional(),
+      text: z.string().optional(), // stack only: description shown under the frame, with the label as its title
     });
     const collapse = z.object({ show: z.number(), noun: z.string() }).optional();
     const block = z.object({
@@ -26,6 +27,7 @@ const projects = defineCollection({
       bullets: z.array(z.string()).optional(),
       media: z.array(media).optional(),
       stack: z.array(media).optional(), // one Full 16:9 frame, flipped with arrows (swipe on phones)
+      ratio: z.enum(['16/9', '4/3']).optional(), // stack frame shape (default 16/9)
       film: z.boolean().optional(),
       collapse, // mobile only: show the first N, then "Show all"
     });

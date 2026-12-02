@@ -14,7 +14,7 @@ The `NN-` number is only for sorting in Finder. `board-game-map.jpg` works too.
 
 | Section | Slot | File name |
 |---|---|---|
-| Features | Live two-way communication | `01-live-two-way-communication.jpg` or `.mp4` |
+| Features · flipper (4:3, 640×480 → 1280×960) | Live two-way communication | `01-live-two-way-communication.jpg` or `.mp4` |
 | Features | Personalized recommendation | `02-personalized-recommendation.jpg` or `.mp4` |
 | Features | Archived translations | `03-archived-translations.jpg` or `.mp4` |
 | Features | Smart collar | `04-smart-collar.jpg` or `.mp4` |

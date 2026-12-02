@@ -65,29 +65,48 @@ const iconSize: Record<string, [number, number]> = { 'start.png': [80, 44], 'pas
       </blockquote>
     );
   }
-  if (b.stack) return (
-    <figure data-stack class="py-2">
-      <ul data-stack-track class="no-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-xl" aria-label="Interface stages">
-        {b.stack.map((m: any, i: number) => (
-          <li class="w-full shrink-0 snap-center" data-label={m.label} aria-label={`${m.label}, ${i + 1} of ${b.stack.length}`}>
-            <Media {...m} class="aspect-video" />
-          </li>
-        ))}
-      </ul>
-      <figcaption class="mt-3 flex items-center justify-between gap-4">
-        <p class="text-[13px] leading-[1.4] text-secondary" aria-live="polite">
-          <span class="tabular-nums"><span data-stack-index>1</span> / {b.stack.length}</span>
-        </p>
+  if (b.stack) {
+    const n = b.stack.length;
+    const aspect = b.ratio === '4/3' ? 'aspect-[4/3]' : 'aspect-video';
+    const captioned = b.stack.some((m: any) => m.text);
+    const controls = (
+      <div class="flex items-center justify-between gap-4">
+        <p class="text-[13px] leading-[1.4] text-secondary tabular-nums" aria-hidden={captioned ? 'true' : undefined} aria-live={captioned ? undefined : 'polite'}><span data-stack-index>1</span> / {n}</p>
         <span class="flex gap-2">
-          {[['prev', 'Previous stage', 'M15 6l-6 6 6 6'], ['next', 'Next stage', 'M9 6l6 6-6 6']].map(([dir, name, d]) => (
+          {[['prev', 'Previous', 'M15 6l-6 6 6 6'], ['next', 'Next', 'M9 6l6 6-6 6']].map(([dir, name, d]) => (
             <button type="button" data-stack-btn={dir} aria-label={name} class="grid size-9 place-items-center rounded-full border-[0.5px] border-separator transition-colors hover:bg-placeholder disabled:pointer-events-none disabled:opacity-30">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>
             </button>
           ))}
         </span>
-      </figcaption>
-    </figure>
-  );
+      </div>
+    );
+    return (
+      <figure data-stack class="py-2">
+        <ul data-stack-track class="no-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-xl" aria-label={captioned ? 'Features' : 'Stages'}>
+          {b.stack.map((m: any, i: number) => (
+            <li class="w-full shrink-0 snap-center" aria-label={`${m.label}, ${i + 1} of ${n}`}>
+              <Media {...m} class={aspect} />
+            </li>
+          ))}
+        </ul>
+        <figcaption class="mt-3">
+          {controls}
+          {captioned && (
+            // All captions share one grid cell, so the box keeps the tallest one's height and nothing below jumps.
+            <div class="mt-3 grid" aria-live="polite">
+              {b.stack.map((m: any, i: number) => (
+                <div data-stack-caption class:list={['[grid-area:1/1] transition-opacity duration-300', i > 0 && 'invisible opacity-0']}>
+                  <h4 class="text-[17px] leading-[1.4] font-semibold">{m.label}</h4>
+                  {m.text && <p class:list={['mt-1', body]}>{m.text}</p>}
+                </div>
+              ))}
+            </div>
+          )}
+        </figcaption>
+      </figure>
+    );
+  }
   if (b.sources) return <p class="-mt-2 text-[12px] leading-[1.5] text-secondary">{b.sources}</p>;
   if (b.film) return filmUrl ? <p><a href={filmUrl} target="_blank" rel="noopener" class="text-[15px] leading-[1.5] underline underline-offset-4 hover:no-underline">Watch the film ↗</a></p> : null;
   if (b.stats) return (

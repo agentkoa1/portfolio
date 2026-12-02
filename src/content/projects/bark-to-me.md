@@ -49,16 +49,14 @@ sections:
           - { value: 97%, label: "actively want digital health tracking to intercept preventable medical issues early." }
   - title: Features
     blocks:
-      - takeaways:
-          - { title: Live two-way communication, text: "The live translate feature shows real-time bark translations and lets users reply by text or voice, which the app converts into barks that dogs can understand." }
-          - { title: Archived translations, text: "Archived chats let users browse past conversations by date, making it easier to spot patterns in their pet’s behaviour, deepening the bond between owner and dog." }
-          - { title: Personalized recommendation, text: "Tapping ‘Conversation Details’ opens a new page showing the dog’s emotions at the time, possible triggers, and suggested actions." }
-          - { title: Profile page, text: "The profile page includes the dog’s name, collar battery, today’s messages and certain metrics such as their health and distance walked." }
-          - { title: Health and activity tracking details, text: "Interacting with the metrics of ‘Heart and Health’ or ‘Today’s Movement’ sends the user to a separate page with even more detailed insights." }
-        collapse: { show: 2, noun: features }
-      - media: [{ label: Live two-way communication }, { label: Personalized recommendation }]
-      - media: [{ label: Archived translations }, { label: Smart collar }]
-      - media: [{ label: Profile page }, { label: Health and activity tracking }]
+      - ratio: 4/3
+        stack:
+          - { label: Live two-way communication, text: "The live translate feature shows real-time bark translations and lets users reply by text or voice, which the app converts into barks that dogs can understand." }
+          - { label: Personalized recommendation, text: "Tapping ‘Conversation Details’ opens a new page showing the dog’s emotions at the time, possible triggers, and suggested actions." }
+          - { label: Archived translations, text: "Archived chats let users browse past conversations by date, making it easier to spot patterns in their pet’s behaviour, deepening the bond between owner and dog." }
+          - { label: Smart collar, text: "A smart collar with built-in sensors picks up barks and vital signs, then sends them to the app for live translation." }
+          - { label: Profile page, text: "The profile page includes the dog’s name, collar battery, today’s messages and certain metrics such as their health and distance walked." }
+          - { label: Health and activity tracking, text: "Interacting with the metrics of ‘Heart and Health’ or ‘Today’s Movement’ sends the user to a separate page with even more detailed insights." }
   - title: Challenge
     blocks:
       - p: >-
