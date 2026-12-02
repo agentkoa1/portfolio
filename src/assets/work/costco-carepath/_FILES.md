@@ -14,8 +14,9 @@ The `NN-` number is only for sorting in Finder. `board-game-map.jpg` works too.
 
 | Section | Slot | File name |
 |---|---|---|
-| Product | Home dashboard | `01-home-dashboard.jpg` or `.mp4` |
-| Product | Reminders | `02-reminders.jpg` or `.mp4` |
+| Product | Walk-through (top of section, 16:9) | `walk-through.mp4` |
+| Product · flipper | Home dashboard | `01-home-dashboard.jpg` or `.mp4` |
+| Product · flipper | Reminders | `02-reminders.jpg` or `.mp4` |
 | Product | Medication management | `03-medication-management.jpg` or `.mp4` |
 | Product | Symptom logging | `04-symptom-logging.jpg` or `.mp4` |
 | Product | Refills | `05-refills.jpg` or `.mp4` |

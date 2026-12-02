@@ -56,11 +56,22 @@ sections:
           medication to feel supported during their treatment?
   - title: Product
     blocks:
+      - media: [{ label: Walk through }]
       - p: >-
           CarePath works alongside Costco Pharmacy’s existing services. Missed doses, logged symptoms and refills
           left carry over to the pharmacy visit, so care continues between pickups.
+      - sub: Why CarePath
+        index: Why CarePath
+      - list:
+          - { label: Real fill data, text: "Refill reminders come from real pharmacy fill data, not a guessed schedule." }
+          - { label: Patterns surfaced, text: "Repeated symptoms are surfaced with a prompt to check in with your pharmacist." }
+          - { label: Connected logs, text: "Every symptom log links to a medication and can go straight to the pharmacist." }
+        collapse: { show: 1, noun: reasons }
       - sub: Key features
-      - stack:
+        size: lg
+      - p: "Seven screens follow a patient from today’s doses to their next pharmacy visit."
+      - size: sm
+        stack:
           - { label: Home dashboard, text: "Key actions, insights and today’s doses at a glance." }
           - { label: Reminders, text: "Notifications timed to dosage instructions." }
           - { label: Medication management, text: "Current, past and non-prescription medications in one place, with refill status." }
@@ -70,13 +81,6 @@ sections:
           - { label: Care Passport, text: "Choose which logs to share, see replies and book a consultation." }
       - p: "Design system: Costco’s red and blue, softened with rounded shapes so it feels calm and friendly rather than clinical."
       - media: [{ label: Design system }]
-      - sub: Why CarePath
-        index: Why CarePath
-      - list:
-          - { label: Real fill data, text: "Refill reminders come from real pharmacy fill data, not a guessed schedule." }
-          - { label: Patterns surfaced, text: "Repeated symptoms are surfaced with a prompt to check in with your pharmacist." }
-          - { label: Connected logs, text: "Every symptom log links to a medication and can go straight to the pharmacist." }
-        collapse: { show: 1, noun: reasons }
   - title: Testing & Pitch
     blocks:
       - p: >-

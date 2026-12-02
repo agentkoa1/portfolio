@@ -29,6 +29,7 @@ const projects = defineCollection({
       media: z.array(media).optional(),
       stack: z.array(media).optional(), // one Full 16:9 frame, flipped with arrows (swipe on phones)
       ratio: z.enum(['16/9', '4/3']).optional(), // stack frame shape (default 16/9)
+      size: z.enum(['sm', 'lg']).optional(), // sub: 'lg' = 17px; stack: 'sm' = 15px names
       film: z.boolean().optional(),
       collapse, // mobile only: show the first N, then "Show all"
     });

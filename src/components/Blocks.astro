@@ -52,7 +52,7 @@ const iconSize: Record<string, [number, number]> = { 'start.png': [80, 44], 'pas
     <button type="button" data-show-all class="mt-4 text-[15px] leading-[1.4] md:hidden group-data-[open]/c:hidden">Show all {items.length} {c.noun} ↓</button>
   );
   if (b.p) return <p class={body}>{b.p}</p>;
-  if (b.sub) return <h3 id={slug(b.sub)} data-index-target={b.index ? slug(b.sub) : undefined} class="scroll-mt-32 pt-2 md:scroll-mt-[120px] text-[15px] leading-[1.5] font-semibold">{b.sub}</h3>;
+  if (b.sub) return <h3 id={slug(b.sub)} data-index-target={b.index ? slug(b.sub) : undefined} class:list={['scroll-mt-32 pt-2 md:scroll-mt-[120px] font-semibold', b.size === 'lg' ? 'text-[17px] leading-[1.4]' : 'text-[15px] leading-[1.5]']}>{b.sub}</h3>;
   if (b.quote) {
     // Selected-text look: first and last words carry the handles and never wrap away from them.
     const w = b.quote.trim().split(/\s+/);
@@ -74,8 +74,8 @@ const iconSize: Record<string, [number, number]> = { 'start.png': [80, 44], 'pas
         <p class="text-[13px] leading-[1.4] text-secondary tabular-nums" aria-hidden={captioned ? 'true' : undefined} aria-live={captioned ? undefined : 'polite'}><span data-stack-index>1</span> / {n}</p>
         <span class="flex gap-2">
           {[['prev', 'Previous', 'M15 6l-6 6 6 6'], ['next', 'Next', 'M9 6l6 6-6 6']].map(([dir, name, d]) => (
-            <button type="button" data-stack-btn={dir} aria-label={name} class="grid size-9 place-items-center rounded-full border-[0.5px] border-separator transition-colors hover:bg-placeholder disabled:pointer-events-none disabled:opacity-30">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>
+            <button type="button" data-stack-btn={dir} aria-label={name} class="grid size-10 place-items-center rounded-full bg-label text-bg shadow-sm transition-[scale,opacity] duration-200 hover:scale-105 active:scale-95 disabled:pointer-events-none disabled:opacity-25">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>
             </button>
           ))}
         </span>
@@ -97,7 +97,7 @@ const iconSize: Record<string, [number, number]> = { 'start.png': [80, 44], 'pas
             <div class="mt-3 grid" aria-live="polite">
               {b.stack.map((m: any, i: number) => (
                 <div data-stack-caption class:list={['[grid-area:1/1] transition-opacity duration-300', i > 0 && 'invisible opacity-0']}>
-                  <h4 class="text-[17px] leading-[1.4] font-semibold">{m.label}</h4>
+                  <h4 class:list={['leading-[1.4] font-semibold', b.size === 'sm' ? 'text-[15px]' : 'text-[17px]']}>{m.label}</h4>
                   {m.text && <p class:list={['mt-1', body]}>{m.text}</p>}
                 </div>
               ))}
