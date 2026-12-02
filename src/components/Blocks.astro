@@ -110,14 +110,14 @@ const iconSize: Record<string, [number, number]> = { 'start.png': [80, 44], 'pas
   if (b.sources) return <p class="-mt-2 text-[12px] leading-[1.5] text-secondary">{b.sources}</p>;
   if (b.film) return filmUrl ? <p><a href={filmUrl} target="_blank" rel="noopener" class="text-[15px] leading-[1.5] underline underline-offset-4 hover:no-underline">Watch the film ↗</a></p> : null;
   if (b.stats && b.tint) {
-    // Tinted bubbles: one colour at rising strength. Text stays black, since the tint is light in both themes.
-    const steps = [0.5, 0.75, 1];
+    // Glass cards: a faint wash, hairline border and glow of one colour at rising strength (50/75/100%).
+    const steps = [50, 75, 100];
     return (
       <dl data-pop class="grid gap-3 py-2 md:grid-cols-3">
         {b.stats.map((s: any, i: number) => (
-          <div class="pop rounded-[24px] p-5 text-black md:p-6" style={`--pop-i:${i};background:color-mix(in srgb, ${b.tint} ${steps[i % 3] * 100}%, var(--background))`}>
+          <div class="glass-stat rounded-[24px] p-5 md:p-6" style={`--pop-i:${i};--tint:color-mix(in srgb, ${b.tint} ${steps[i % 3]}%, transparent)`}>
             <dt class="text-[28px] leading-[1.2] font-medium tracking-[-0.015em] md:text-[34px]">{s.value}</dt>
-            <dd class="mt-1 text-[15px] leading-[1.4] text-black/70">{s.label}</dd>
+            <dd class="mt-1 text-[15px] leading-[1.4] text-secondary">{s.label}</dd>
           </div>
         ))}
       </dl>
