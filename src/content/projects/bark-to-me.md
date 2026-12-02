@@ -43,7 +43,8 @@ sections:
       - p: >-
           Through user surveys, we discovered that the biggest anxiety for dog owners is the inability to advocate
           for their pets' health and emotional signals.
-      - stats:
+      - tint: '#FFE347'
+        stats:
           - { value: 78%, label: "cannot clearly understand their dog's day-to-day needs" }
           - { value: 93%, label: "place a high priority on recognizing signs of emotional or physical distress." }
           - { value: 97%, label: "actively want digital health tracking to intercept preventable medical issues early." }

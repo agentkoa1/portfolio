@@ -21,6 +21,7 @@ const projects = defineCollection({
       index: z.string().optional(), // short label for the contents index
       quote: z.string().optional(),
       stats: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
+      tint: z.string().optional(), // stats only: hex colour; bubbles at 50%, 75%, 100%, popping in left to right
       sources: z.string().optional(),
       list: z.array(z.object({ label: z.string(), text: z.string(), icons: z.array(z.string()).optional() })).optional(), // icons: files in public/legend/
       takeaways: z.array(z.object({ title: z.string(), text: z.string() })).optional(),
