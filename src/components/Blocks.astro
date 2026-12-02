@@ -110,7 +110,7 @@ const iconSize: Record<string, [number, number]> = { 'start.png': [80, 44], 'pas
   if (b.sources) return <p class="-mt-2 text-[12px] leading-[1.5] text-secondary">{b.sources}</p>;
   if (b.film) return filmUrl ? <p><a href={filmUrl} target="_blank" rel="noopener" class="text-[15px] leading-[1.5] underline underline-offset-4 hover:no-underline">Watch the film ↗</a></p> : null;
   if (b.stats && b.tint) {
-    // Glass cards: a faint wash, hairline border and glow of one colour at rising strength (50/75/100%).
+    // Clear glass cards; only the border and glow carry the colour, at rising strength (50/75/100%).
     const steps = [50, 75, 100];
     return (
       <dl data-pop class="grid gap-3 py-2 md:grid-cols-3">
