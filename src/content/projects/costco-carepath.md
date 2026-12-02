@@ -60,19 +60,14 @@ sections:
           CarePath works alongside Costco Pharmacy’s existing services. Missed doses, logged symptoms and refills
           left carry over to the pharmacy visit, so care continues between pickups.
       - sub: Key features
-      - takeaways:
-          - { title: Home dashboard, text: "Key actions, insights and today’s doses at a glance." }
-          - { title: Reminders, text: "Notifications timed to dosage instructions." }
-          - { title: Medication management, text: "Current, past and non-prescription medications in one place, with refill status." }
-          - { title: Symptom logging, text: "Records side effects so pharmacists can spot patterns." }
-          - { title: One-flow refills, text: "No Rx number needed; choose a pickup location and add a note." }
-          - { title: Calendar, text: "Colour-tagged taken and missed doses, appointments and pickups." }
-          - { title: Care Passport, text: "Choose which logs to share, see replies and book a consultation." }
-        collapse: { show: 3, noun: features }
-      - media: [{ label: Home dashboard }, { label: Reminders }]
-      - media: [{ label: Medication management }, { label: Symptom logging }]
-      - media: [{ label: Refills }, { label: Calendar }]
-      - media: [{ label: Care Passport }]
+      - stack:
+          - { label: Home dashboard, text: "Key actions, insights and today’s doses at a glance." }
+          - { label: Reminders, text: "Notifications timed to dosage instructions." }
+          - { label: Medication management, text: "Current, past and non-prescription medications in one place, with refill status." }
+          - { label: Symptom logging, text: "Records side effects so pharmacists can spot patterns." }
+          - { label: One-flow refills, file: Refills, text: "No Rx number needed; choose a pickup location and add a note." }
+          - { label: Calendar, text: "Colour-tagged taken and missed doses, appointments and pickups." }
+          - { label: Care Passport, text: "Choose which logs to share, see replies and book a consultation." }
       - p: "Design system: Costco’s red and blue, softened with rounded shapes so it feels calm and friendly rather than clinical."
       - media: [{ label: Design system }]
       - sub: Why CarePath
