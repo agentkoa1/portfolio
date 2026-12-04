@@ -3,12 +3,10 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Media from '../components/Media.astro';
 import Icon from '../components/Icon.astro';
-import { newestSideQuests } from '../lib/sideQuests';
 import { findMedia } from '../lib/media';
 const home = findMedia('home', 'cover');
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const teaser = newestSideQuests(3);
 const media = (id: string, fallback?: any, clip?: string) => {
   const c = findMedia(id, 'cover'), p = findMedia(id, 'preview');
   return { src: c.src ?? fallback, video: p.video ?? clip ?? c.video };
@@ -69,25 +67,6 @@ const tags = (t: string[]) => t.join(' | ');
       </div>
     </section>
 
-    <!-- Side Quests teaser -->
-    <section data-reveal class="pb-8">
-      <div class="flex items-end justify-between gap-6">
-        <div>
-          <h2 class="text-[20px] leading-[1.05] font-semibold">Side Quests</h2>
-          <p class="mt-2 text-[15px] leading-[1.5] text-secondary">Images and short videos from life outside of work.</p>
-        </div>
-        <a href="/side-quests" class="shrink-0 pb-0.5 text-[15px] hover:underline underline-offset-4">See all →</a>
-      </div>
-      <ul class="no-scrollbar -mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
-        {teaser.map((q) => (
-          <li class="w-[calc(50%-8px)] shrink-0 snap-start md:w-auto">
-            <a href="/side-quests" aria-label={`${q.location}, ${q.month}`}>
-              <Media label={q.video ? 'Short video' : 'Image'} src={q.image} video={q.video} alt={`${q.location}, ${q.month}`} sizes="(min-width: 768px) 202px, 50vw" class="aspect-square" />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
   </div>
 </Base>
 
