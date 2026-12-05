@@ -9,12 +9,16 @@ const fill = (m: any) => (m.src || m.video ? m : { ...m, ...findMedia(project, m
 const blocks = raw.map((b) => (b.media ? { ...b, media: b.media.map(fill) } : b.stack ? { ...b, stack: b.stack.map(fill) } : b));
 
 // Merge consecutive media rows: desktop shows them as rows, mobile as one swipe strip.
-type Group = { kind: 'media'; rows: any[][] } | { kind: 'block'; b: any };
+// The section's first run of paragraphs becomes one "intro" group: it gets a single Read more.
+type Group = { kind: 'media'; rows: any[][] } | { kind: 'intro'; ps: string[] } | { kind: 'block'; b: any };
 const groups: Group[] = [];
+let introDone = false;
 for (const b of blocks) {
   const last = groups.at(-1);
   if (b.media) last?.kind === 'media' ? last.rows.push(b.media) : groups.push({ kind: 'media', rows: [b.media] });
+  else if (b.p && !introDone) last?.kind === 'intro' ? last.ps.push(b.p) : groups.push({ kind: 'intro', ps: [b.p] });
   else groups.push({ kind: 'block', b });
+  if (!b.p && groups.some((g) => g.kind === 'intro')) introDone = true;
 }
 const body = 'text-[15px] leading-[1.65] text-secondary md:text-[17px]';
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -22,6 +26,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const iconSize: Record<string, [number, number]> = { 'start.png': [80, 44], 'pass.png': [72, 74] };
 ---
 {groups.map((g) => {
+  if (g.kind === 'intro') return (
+    <div data-more>
+      <div data-more-text class="space-y-4">{g.ps.map((t) => <p class={body}>{t}</p>)}</div>
+      <button type="button" data-more-btn hidden aria-expanded="false" class="mt-2 text-[15px] leading-[1.5] font-medium text-label underline-offset-4 hover:underline">Read more</button>
+    </div>
+  );
   if (g.kind === 'media') {
     const all = g.rows.flat();
     return (

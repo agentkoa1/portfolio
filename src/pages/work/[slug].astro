@@ -127,6 +127,42 @@ document.addEventListener('astro:page-load', () => {
     btn.addEventListener('click', () => btn.closest<HTMLElement>('[data-collapse]')!.setAttribute('data-open', '')),
   );
 
+  // Read more: clamp paragraphs that run past 4 lines at the current width; re-measure on resize
+  const mores = [...document.querySelectorAll<HTMLElement>('[data-more]')];
+  const measure = () => mores.forEach((m) => {
+    const box = m.querySelector<HTMLElement>('[data-more-text]')!;
+    const btn = m.querySelector<HTMLButtonElement>('[data-more-btn]')!;
+    const ps = [...box.children] as HTMLElement[];
+    const lh = parseFloat(getComputedStyle(ps[0]).lineHeight);
+    const gap = ps[1] ? Math.max(parseFloat(getComputedStyle(ps[0]).marginBottom), parseFloat(getComputedStyle(ps[1]).marginTop)) || 0 : 0;
+    m.classList.remove('is-clamped');
+    const counts = ps.map((p) => Math.round(p.offsetHeight / lh));
+    const total = counts.reduce((a, b) => a + b, 0);
+    const clamp = total > 4;
+    // Height of the first 3 lines, counting the gap whenever the preview runs into the next paragraph
+    let h = 0, left = 3;
+    for (const n of counts) { const take = Math.min(n, left); h += take * lh; left -= take; if (!left) break; h += gap; }
+    box.style.setProperty('--more-h', `${Math.ceil(h)}px`);
+    m.classList.toggle('is-clamped', clamp);
+    btn.hidden = !clamp;
+    if (!clamp) { m.classList.remove('is-open'); btn.textContent = 'Read more'; btn.setAttribute('aria-expanded', 'false'); }
+  });
+  mores.forEach((m) => {
+    const btn = m.querySelector<HTMLButtonElement>('[data-more-btn]')!;
+    btn.addEventListener('click', () => {
+      const open = m.classList.toggle('is-open');
+      btn.textContent = open ? 'Read less' : 'Read more';
+      btn.setAttribute('aria-expanded', String(open));
+      const top = m.getBoundingClientRect().top;
+      if (!open && top < 96) scrollTo({ top: scrollY + top - 120 }); // keep the paragraph in view below the nav
+    }, { signal: ac.signal });
+  });
+  measure();
+  let lastW = content.clientWidth;
+  const ro = new ResizeObserver(() => { if (content.clientWidth !== lastW) { lastW = content.clientWidth; measure(); } });
+  ro.observe(content);
+  ac.signal.addEventListener('abort', () => ro.disconnect());
+
   // Stage flipper: arrows step one frame; swipe works natively; caption + videos follow the visible frame
   document.querySelectorAll<HTMLElement>('[data-stack]').forEach((fig) => {
     const track = fig.querySelector<HTMLElement>('[data-stack-track]')!;

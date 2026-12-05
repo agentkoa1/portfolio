@@ -106,3 +106,10 @@ html.theme-snap, html.theme-snap *, html.theme-snap *::before, html.theme-snap *
   mask-image: linear-gradient(to bottom, transparent, #000 75%);
 }
 @media print { .edge-glass { display: none; } }
+
+/* Read more: a section's opening text shows 3 lines with a soft fade (JS adds .is-clamped past 4 lines and sets --more-h) */
+[data-more].is-clamped:not(.is-open) [data-more-text] {
+  max-height: var(--more-h); overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.4em), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 1.4em), transparent);
+}
