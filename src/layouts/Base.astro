@@ -32,6 +32,7 @@ const pageTitle = title ? `${title} — August Othanavathakit` : 'August Othanav
     <Nav />
     <main id="main" class="pt-[76px] md:pt-[141px]"><slot /></main>
     <Footer />
+    <div class="edge-glass" aria-hidden="true"></div>
     <script>
       const root = document.documentElement;
       const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,33 +47,20 @@ const pageTitle = title ? `${title} — August Othanavathakit` : 'August Othanav
         e.newDocument.documentElement.classList.add('js');
       });
 
-      // Theme switch: circle reveal from the sun/moon icon.
+      // Theme switch: instant, like a light switch. Transitions are paused for one frame
+      // so nothing fades; only the sun/moon icon gives a quick 150ms turn.
       document.addEventListener('click', (e) => {
         const btn = (e.target as Element).closest<HTMLElement>('[data-theme-toggle]');
         if (!btn) return;
-        const apply = () => {
-          root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-          try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-          label();
-        };
-        const spin = () => {
-          const icon = [...btn.querySelectorAll('svg')].find((s) => s.getClientRects().length);
-          icon?.animate({ transform: ['rotate(-90deg) scale(0.6)', 'none'], opacity: [0, 1] }, { duration: 400, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
-        };
-        if (!document.startViewTransition || reduced()) { apply(); return; }
-        const r = btn.getBoundingClientRect();
-        const x = r.left + r.width / 2, y = r.top + r.height / 2;
-        const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-        root.classList.add('theme-vt');
-        const t = document.startViewTransition(apply);
-        t.ready.then(() => {
-          spin();
-          root.animate(
-            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
-            { duration: 500, easing: 'cubic-bezier(0.2, 0, 0, 1)', pseudoElement: '::view-transition-new(root)' },
-          );
-        });
-        t.finished.finally(() => root.classList.remove('theme-vt'));
+        root.classList.add('theme-snap');
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+        label();
+        void root.offsetWidth;
+        requestAnimationFrame(() => root.classList.remove('theme-snap'));
+        if (reduced()) return;
+        const icon = [...btn.querySelectorAll('svg')].find((s) => s.getClientRects().length);
+        icon?.animate({ transform: ['rotate(-45deg)', 'none'] }, { duration: 150, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
       });
 
       // Scroll reveals: fade up once as things enter the screen.

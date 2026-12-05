@@ -93,7 +93,16 @@
 ::view-transition-new(*.cover) { height: 100%; width: 100%; object-fit: cover; overflow: clip; }
 ::view-transition-group(*.cover) { animation-duration: 450ms; animation-timing-function: var(--ease-out-soft); }
 
-/* Theme switch: replace the crossfade with the circle reveal; nothing else animates */
-html.theme-vt * { view-transition-name: none !important; }
-html.theme-vt::view-transition-old(root),
-html.theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* Theme switch: instant, nothing fades */
+html.theme-snap, html.theme-snap *, html.theme-snap *::before, html.theme-snap *::after { transition: none !important; }
+
+/* Bottom edge: a thin glass haze content scrolls under, clear at the top, frosted at the bottom */
+.edge-glass {
+  position: fixed; inset-inline: 0; bottom: 0; height: 48px; z-index: 20; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--background) 40%, transparent));
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 75%);
+  mask-image: linear-gradient(to bottom, transparent, #000 75%);
+}
+@media print { .edge-glass { display: none; } }

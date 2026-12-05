@@ -4,7 +4,6 @@ import Base from '../layouts/Base.astro';
 import Media from '../components/Media.astro';
 import Icon from '../components/Icon.astro';
 import { findMedia } from '../lib/media';
-const home = findMedia('home', 'cover');
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const media = (id: string, fallback?: any, clip?: string) => {
@@ -17,9 +16,8 @@ const tags = (t: string[]) => t.join(' | ');
   <div class="mx-auto max-w-[640px] px-4 md:px-0">
     <!-- Hero -->
     <section class="pb-16 md:pb-20">
-      <Media label="Cover image" src={home.src} video={home.video} sizes="(min-width: 768px) 640px, 100vw" radius="rounded-2xl" class="aspect-[343/200] w-full md:aspect-[640/256]" />
-      <h1 data-reveal class="mt-8 text-[28px] leading-[1.2] font-medium tracking-[-0.015em] md:mt-10">i care about every frame i made</h1>
-      <div data-reveal style="--reveal-delay:80ms" class="mt-4 space-y-7 text-[15px] leading-[1.65] text-secondary md:text-[17px]">
+      <h1 data-reveal class="mt-0 text-[28px] leading-[1.2] font-medium tracking-[-0.015em]">i care about every frame i made</h1>
+      <div data-reveal style="--reveal-delay:80ms" class="mt-4 space-y-6 text-[15px] leading-[1.6] text-secondary md:text-[16px]">
         <p>I’m a motion designer and video creator who turns complex ideas into clear visual stories. My work spans digital experiences, ad films and tangible products. Outside of work, I balance staying active with creating to unwind it.</p>
         <p>Currently, I’m a product guide at Arc’teryx Equipment, previously a graphic designer at Douglas College, and a recent graduate of SFU’s School of Interactive Arts and Technology.</p>
       </div>
