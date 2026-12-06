@@ -3,6 +3,7 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import Switches from '../components/Switches.astro';
 import { ClientRouter } from 'astro:transitions';
 interface Props { title?: string; description?: string }
 const { title, description = 'August Othanavathakit — motion designer and video creator who turns complex ideas into clear visual stories.' } = Astro.props;
@@ -30,6 +31,7 @@ const pageTitle = title ? `${title} — August Othanavathakit` : 'August Othanav
   <body class="bg-bg text-label">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-bg focus:px-3 focus:py-2">Skip to content</a>
     <Nav />
+    <Switches />
     <main id="main" class="pt-[76px] md:pt-[141px]"><slot /></main>
     <Footer />
     <div class="edge-glass" aria-hidden="true"></div>
@@ -38,7 +40,10 @@ const pageTitle = title ? `${title} — August Othanavathakit` : 'August Othanav
       const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
       const label = () => {
         const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-        document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-label', `Switch to ${next} mode`));
+        document.querySelectorAll('[data-theme-toggle]').forEach((b) => {
+          b.setAttribute('aria-label', `Switch to ${next} mode`);
+          b.setAttribute('aria-checked', String(root.dataset.theme === 'dark'));
+        });
       };
 
       // Keep the theme (and JS flag) when the router swaps pages.

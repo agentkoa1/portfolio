@@ -113,3 +113,69 @@ html.theme-snap, html.theme-snap *, html.theme-snap *::before, html.theme-snap *
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.4em), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 1.4em), transparent);
 }
+
+/* ---------- Floating switches (Figma: draft high-fi › "new nav bar", light + dark columns) ---------- */
+.switch-card {
+  /* Light (Figma values) */
+  --sw-meta: #7A7A7A;          /* "switch" / "light" label */
+  --sw-grip: #3C3C43;
+  --sw-track: #D9D9D9;         /* off */
+  --sw-knob: #261212;
+  --sw-track-on: #000000;
+  --sw-knob-on: #D1D1D6;
+  --sw-icon: #FFFFFF;
+  --sw-icon-on: #000000;
+  position: fixed; z-index: 50; top: 16px; right: 24px;
+  border-radius: 22px; border: 0.5px solid var(--separator);
+  background: var(--background); color: var(--label);
+  box-shadow: var(--island-shadow);
+  user-select: none;
+  transition: box-shadow 200ms var(--ease-out-soft), scale 200ms var(--ease-out-soft), opacity 200ms;
+}
+:root[data-theme="dark"] .switch-card {
+  /* Dark: matches the dark island nav */
+  --sw-meta: rgb(235 235 245 / 0.6);
+  --sw-grip: rgb(235 235 245 / 0.6);
+  --sw-track: #2C2C2E;
+  --sw-knob: #FFFFFF;
+  --sw-track-on: #48484A;
+  --sw-knob-on: #FFFFFF;
+  --sw-icon: #000000;
+  --sw-icon-on: #000000;
+}
+.switch-card[data-switch-card="light"] { border-radius: 15px; }
+.switch-card.is-dragging { scale: 1.03; box-shadow: 0 16px 36px rgb(0 0 0 / 0.14); }
+.switch-card.is-disabled { opacity: 0.45; }
+.switch-meta { color: var(--sw-meta); }
+.switch-grip {
+  position: absolute; top: 4px; display: grid; place-items: center;
+  width: 20px; height: 20px; margin-right: -6px;
+  color: var(--sw-grip); cursor: grab; touch-action: none;
+}
+.switch-card.is-dragging .switch-grip { cursor: grabbing; }
+.switch-track {
+  border-radius: 999px; background: var(--sw-track); cursor: pointer;
+  transition: background-color 200ms var(--ease-out-soft);
+}
+.switch-track:disabled { cursor: not-allowed; }
+.switch-track:focus-visible { outline: 2px solid var(--select-handle); outline-offset: 2px; }
+.switch-knob {
+  position: absolute; top: 2px; left: 2px; border-radius: 999px;
+  background: var(--sw-knob); color: var(--sw-icon);
+  transition: translate 240ms cubic-bezier(0.3, 1.4, 0.5, 1), background-color 200ms;
+}
+/* Gravity: on = knob slides right */
+[data-gravity-toggle][aria-checked="true"] { background: var(--sw-track-on); }
+[data-gravity-toggle][aria-checked="true"] .switch-knob { translate: 20px 0; background: var(--sw-knob-on); }
+/* Light: follows the theme (moon knob left in light, sun knob right in dark) */
+.switch-knob--light { top: 1px; left: 1px; }
+:root[data-theme="dark"] .switch-track--light { background: var(--sw-track-on); }
+:root[data-theme="dark"] .switch-knob--light { translate: 31px 0; background: var(--sw-knob-on); color: var(--sw-icon-on); }
+
+/* ---------- Gravity ---------- */
+.g-word { white-space: nowrap; }
+.g-char { display: inline-block; }
+.g-overlay { position: fixed; inset: 0; z-index: 45; cursor: grab; }
+.g-overlay:active { cursor: grabbing; }
+html.g-on { overflow: hidden; }
+@media print { .switch-card { display: none; } }

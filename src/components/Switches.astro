@@ -1,0 +1,133 @@
+---
+import Icon from './Icon.astro';
+// Floating switch cards (Figma: draft high-fi › "new nav bar", 314:3494).
+// Drag by the ⠿ grip; position is remembered. Gravity is desktop + homepage only.
+const grip = (
+  `<svg width="8" height="5" viewBox="0 0 8 5" fill="currentColor" aria-hidden="true"><circle cx="1" cy="1" r=".9"/><circle cx="4" cy="1" r=".9"/><circle cx="7" cy="1" r=".9"/><circle cx="1" cy="4" r=".9"/><circle cx="4" cy="4" r=".9"/><circle cx="7" cy="4" r=".9"/></svg>`
+);
+---
+<div transition:persist="switches" class="switches">
+  <div data-switch-card="gravity" class="switch-card hidden h-[70px] w-[140px] md:block">
+    <span class="absolute top-2 left-3 text-[11px] leading-[14px] switch-meta">switch</span>
+    <span data-switch-grip class="switch-grip right-[12px]" aria-hidden="true" set:html={grip} />
+    <span class="absolute top-8 left-3 text-[17px] leading-[22px]">gravity</span>
+    <button type="button" role="switch" aria-checked="false" aria-label="Gravity" data-gravity-toggle class="switch-track absolute top-[33px] left-[85px] h-[21px] w-[41px]">
+      <span class="switch-knob size-[17px]"></span>
+    </button>
+  </div>
+
+  <div data-switch-card="light" class="switch-card h-[57px] w-[80px]">
+    <span class="absolute top-1.5 left-1.5 text-[11px] leading-[14px] switch-meta">light</span>
+    <span data-switch-grip class="switch-grip right-[6px]" aria-hidden="true" set:html={grip} />
+    <button type="button" role="switch" aria-checked="false" data-theme-toggle aria-label="Switch to dark mode" class="switch-track switch-track--light absolute top-[25px] left-[9px] h-6 w-[62px]">
+      <span class="switch-knob switch-knob--light grid h-[22px] w-[29px] place-items-center">
+        <Icon name="moon" class="size-[15px] dark:hidden" />
+        <Icon name="sun" class="hidden size-[15px] dark:block" />
+      </span>
+    </button>
+  </div>
+</div>
+
+<script>
+  const GAP = 12;
+  const cards = () => [...document.querySelectorAll<HTMLElement>('[data-switch-card]')];
+  const visible = (c: HTMLElement) => c.getClientRects().length > 0;
+  const key = (c: HTMLElement) => `switch-pos-${c.dataset.switchCard}`;
+
+  // Default spot: stacked top-right (phones: under the compact nav).
+  function defaults() {
+    const phone = innerWidth < 768;
+    let top = phone ? 64 : 16;
+    const out = new Map<HTMLElement, { x: number; y: number }>();
+    for (const c of cards()) {
+      if (!visible(c)) continue;
+      out.set(c, { x: innerWidth - c.offsetWidth - (phone ? 16 : 24), y: top });
+      top += c.offsetHeight + GAP;
+    }
+    return out;
+  }
+
+  const clamp = (c: HTMLElement, x: number, y: number) => ({
+    x: Math.min(Math.max(8, x), innerWidth - c.offsetWidth - 8),
+    y: Math.min(Math.max(8, y), innerHeight - c.offsetHeight - 8),
+  });
+
+  function place() {
+    const d = defaults();
+    for (const [c, def] of d) {
+      let p = def;
+      try { const s = JSON.parse(localStorage.getItem(key(c)) || 'null'); if (s && innerWidth >= 768) p = s; } catch {}
+      const q = clamp(c, p.x, p.y);
+      c.style.left = `${q.x}px`;
+      c.style.top = `${q.y}px`;
+    }
+  }
+
+  // Drag by the grip.
+  for (const c of cards()) {
+    const grip = c.querySelector<HTMLElement>('[data-switch-grip]')!;
+    grip.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      grip.setPointerCapture(e.pointerId);
+      const sx = e.clientX - c.offsetLeft, sy = e.clientY - c.offsetTop;
+      c.classList.add('is-dragging');
+      const move = (ev: PointerEvent) => {
+        const q = clamp(c, ev.clientX - sx, ev.clientY - sy);
+        c.style.left = `${q.x}px`;
+        c.style.top = `${q.y}px`;
+      };
+      const up = () => {
+        c.classList.remove('is-dragging');
+        grip.removeEventListener('pointermove', move);
+        try { localStorage.setItem(key(c), JSON.stringify({ x: c.offsetLeft, y: c.offsetTop })); } catch {}
+      };
+      grip.addEventListener('pointermove', move);
+      grip.addEventListener('pointerup', up, { once: true });
+      grip.addEventListener('pointercancel', up, { once: true });
+    });
+  }
+
+  // Double-click a grip to send both cards home.
+  document.querySelectorAll('[data-switch-grip]').forEach((g) => g.addEventListener('dblclick', () => {
+    cards().forEach((c) => { try { localStorage.removeItem(key(c)); } catch {} });
+    place();
+  }));
+
+  place();
+  addEventListener('resize', place);
+
+  // ---------- Gravity ----------
+  const gBtn = document.querySelector<HTMLButtonElement>('[data-gravity-toggle]')!;
+  const gCard = gBtn.closest<HTMLElement>('[data-switch-card]')!;
+  let gravity: typeof import('../scripts/gravity') | null = null;
+  let busy = false;
+
+  const setChecked = (on: boolean) => gBtn.setAttribute('aria-checked', String(on));
+
+  // Only pages with something to drop get a live switch.
+  document.addEventListener('astro:page-load', () => {
+    const ok = !!document.querySelector('[data-gravity-zone]');
+    gBtn.disabled = !ok;
+    gCard.classList.toggle('is-disabled', !ok);
+    gCard.title = ok ? '' : 'Try it on the homepage';
+    setChecked(false);
+  });
+
+  gBtn.addEventListener('click', async () => {
+    if (busy || gBtn.disabled) return;
+    busy = true;
+    const on = gBtn.getAttribute('aria-checked') !== 'true';
+    setChecked(on);
+    try {
+      gravity ??= await import('../scripts/gravity');
+      await (on ? gravity.enable() : gravity.disable());
+    } catch (err) {
+      console.error(err);
+      setChecked(false);
+    }
+    busy = false;
+  });
+
+  // Leaving the page resets gravity instantly.
+  document.addEventListener('astro:before-swap', () => { gravity?.reset(); setChecked(false); });
+</script>

@@ -15,7 +15,7 @@ const tags = (t: string[]) => t.join(' | ');
 <Base>
   <div class="mx-auto max-w-[640px] px-4 md:px-0">
     <!-- Hero -->
-    <section class="pb-16 md:pb-20">
+    <section data-gravity-zone class="pb-16 md:pb-20">
       <h1 data-reveal class="mt-0 text-[28px] leading-[1.2] font-medium tracking-[-0.015em]">i care about every frame i made</h1>
       <div data-reveal style="--reveal-delay:80ms" class="mt-4 space-y-6 text-[15px] leading-[1.6] text-secondary md:text-[16px]">
         <p>I’m a motion designer and video creator who turns complex ideas into clear visual stories. My work spans digital experiences, ad films and tangible products. Outside of work, I balance staying active with creating to unwind it.</p>
@@ -24,14 +24,15 @@ const tags = (t: string[]) => t.join(' | ');
     </section>
 
     <!-- Selected Works -->
-    <section id="work" class="group/works relative scroll-mt-8 pb-16" data-view="grid">
-      <div class="flex items-center justify-between md:border-b md:border-separator md:pb-4">
+    <section id="work" data-gravity-zone class="group/works relative scroll-mt-8 pb-16" data-view="grid">
+      <div class="flex items-center justify-between">
         <h2 class="text-[20px] leading-[1.05] font-semibold">Selected Works</h2>
-        <div class="hidden gap-0.5 rounded-xl border border-separator bg-placeholder p-1 md:flex" role="group" aria-label="Layout">
+        <div data-g-solid class="hidden gap-0.5 rounded-xl border border-separator bg-placeholder p-1 md:flex" role="group" aria-label="Layout">
           <button type="button" data-view-btn="grid" aria-pressed="true" aria-label="Grid view" class="grid h-9 w-11 place-items-center rounded-lg text-secondary transition-colors aria-pressed:bg-bg aria-pressed:text-label aria-pressed:shadow-sm"><Icon name="grid" /></button>
           <button type="button" data-view-btn="list" aria-pressed="false" aria-label="List view" class="grid h-9 w-11 place-items-center rounded-lg text-secondary transition-colors aria-pressed:bg-bg aria-pressed:text-label aria-pressed:shadow-sm"><Icon name="list" /></button>
         </div>
       </div>
+      <div data-g-solid class="mt-4 hidden h-px bg-separator md:block" aria-hidden="true"></div>
 
       <ul class="mt-4 md:mt-6 md:group-data-[view=grid]/works:grid md:group-data-[view=grid]/works:grid-cols-2 md:group-data-[view=grid]/works:gap-x-4 md:group-data-[view=grid]/works:gap-y-8">
         {projects.map((p, i) => (
@@ -43,12 +44,13 @@ const tags = (t: string[]) => t.join(' | ');
                 <p class="mt-3 text-[17px] leading-[1.4]">{p.data.title}</p>
               </div>
               <!-- List row (mobile always, desktop in list view) -->
-              <div class="border-b border-separator py-3 md:flex md:items-center md:justify-between md:py-4 md:group-data-[view=grid]/works:hidden">
+              <div class="relative py-3 md:flex md:items-center md:justify-between md:py-4 md:group-data-[view=grid]/works:hidden">
                 <p class="text-[17px] leading-[1.4] md:text-[20px] md:leading-[1.35]">{p.data.title}</p>
                 <p class="mt-0.5 flex items-center gap-8 text-[13px] leading-[1.4] text-secondary md:mt-0">
                   {tags(p.data.tags)}
-                  <span class="hidden text-[15px] text-label transition-transform duration-200 group-hover/card:translate-x-1 md:inline" aria-hidden="true">→</span>
+                  <span data-g-solid class="hidden text-[15px] text-label transition-transform duration-200 group-hover/card:translate-x-1 md:inline" aria-hidden="true">→</span>
                 </p>
+                <span data-g-solid class="absolute inset-x-0 bottom-0 h-px bg-separator" aria-hidden="true"></span>
               </div>
             </a>
           </li>
