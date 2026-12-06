@@ -7,6 +7,7 @@ const grip = (
 );
 ---
 <div transition:persist="switches" class="switches">
+  <span data-switch-tip class="switch-tip" role="tooltip" aria-hidden="true">Drag me anywhere</span>
   <div data-switch-card="gravity" class="switch-card hidden h-[70px] w-[140px] md:block">
     <span class="absolute top-2 left-3 text-[11px] leading-[14px] switch-meta">switch</span>
     <span data-switch-grip class="switch-grip right-[12px]" aria-hidden="true" set:html={grip} />
@@ -95,6 +96,61 @@ const grip = (
 
   place();
   addEventListener('resize', place);
+
+  // ---------- Drag hint: hover the grip for 500ms ----------
+  const tip = document.querySelector<HTMLElement>('[data-switch-tip]')!;
+  let tipTimer = 0;
+  const hideTip = () => { clearTimeout(tipTimer); tip.classList.remove('is-on'); };
+  document.querySelectorAll<HTMLElement>('[data-switch-grip]').forEach((g) => {
+    g.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      tipTimer = window.setTimeout(() => {
+        const r = g.getBoundingClientRect();
+        const card = g.closest<HTMLElement>('[data-switch-card]')!.getBoundingClientRect();
+        const w = tip.offsetWidth, h = tip.offsetHeight;
+        // Beside the card, level with the dots: left of it, or right if dragged to the left edge.
+        const left = card.left >= w + 16;
+        tip.style.left = `${left ? card.left - w - 8 : card.right + 8}px`;
+        tip.style.top = `${r.top + r.height / 2 - h / 2}px`;
+        tip.dataset.side = left ? 'left' : 'right';
+        tip.classList.add('is-on');
+      }, 500);
+    });
+    g.addEventListener('pointerleave', hideTip);
+    g.addEventListener('pointerdown', hideTip);
+  });
+
+  // ---------- Magnetic toggles (fine pointers, motion allowed) ----------
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const toggles = [...document.querySelectorAll<HTMLElement>('.switch-track')];
+  let mx = 0, my = 0, mraf = 0;
+  const RANGE = 40, PULL = 4, KNOB = 6;
+  const magnet = () => {
+    mraf = 0;
+    for (const t of toggles) {
+      const r = t.getBoundingClientRect();
+      if (!r.width) continue;
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      // Distance to the toggle's edge, so the pull starts 40px out from any side.
+      const ex = Math.max(Math.abs(mx - cx) - r.width / 2, 0), ey = Math.max(Math.abs(my - cy) - r.height / 2, 0);
+      const near = Math.hypot(ex, ey) < RANGE && !document.querySelector('.switch-card.is-dragging');
+      const f = near ? 1 - Math.hypot(ex, ey) / RANGE : 0;
+      const nx = Math.max(-1, Math.min(1, (mx - cx) / (r.width / 2 + RANGE)));
+      const ny = Math.max(-1, Math.min(1, (my - cy) / (r.height / 2 + RANGE)));
+      t.classList.toggle('is-magnet', near);
+      t.style.setProperty('--mx', `${nx * PULL * (near ? Math.max(f, 0.6) : 0)}px`);
+      t.style.setProperty('--my', `${ny * PULL * (near ? Math.max(f, 0.6) : 0)}px`);
+      t.style.setProperty('--kx', `${nx * (KNOB - PULL) * (near ? 1 : 0)}px`);
+      t.style.setProperty('--ky', `${ny * (KNOB - PULL) * (near ? 1 : 0)}px`);
+    }
+  };
+  addEventListener('pointermove', (e) => {
+    if (!fine.matches || still.matches || e.pointerType !== 'mouse') return;
+    mx = e.clientX; my = e.clientY;
+    mraf ||= requestAnimationFrame(magnet);
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { mx = my = -1e4; magnet(); });
 
   // ---------- Gravity ----------
   const gBtn = document.querySelector<HTMLButtonElement>('[data-gravity-toggle]')!;

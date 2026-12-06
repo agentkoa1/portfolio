@@ -34,7 +34,8 @@ function splitText(el: HTMLElement, skip: Set<Element>) {
   const nodes: Text[] = [];
   while (walker.nextNode()) nodes.push(walker.currentNode as Text);
   for (const node of nodes) {
-    const frag = document.createDocumentFragment();
+    // One wrapper per text node, so flex parents (e.g. the tag line) still see a single item.
+    const frag = document.createElement('span');
     for (const part of node.textContent!.split(/(\s+)/)) {
       if (!part) continue;
       if (/^\s+$/.test(part)) { frag.append(part); continue; }
@@ -120,9 +121,10 @@ export async function enable() {
 
   let last = performance.now();
   const tick = (now: number) => {
-    const dt = Math.min(now - last, 32);
+    // Fixed 1/60s steps driven by real time, so slow frames don't turn into slow motion.
+    let acc = Math.min(now - last, 100);
     last = now;
-    Engine.update(engine, dt);
+    while (acc > 0) { Engine.update(engine, Math.min(acc, 1000 / 60)); acc -= 1000 / 60; }
     for (const p of pieces) {
       const b = p.body;
       if (b.isSleeping) continue;
@@ -182,7 +184,7 @@ export function reset() {
   removeEventListener('resize', s.onResize);
   s.overlay.remove();
   Matter?.Engine.clear(s.engine);
-  s.pieces.forEach((p) => { p.el.style.transform = ''; p.el.style.willChange = ''; p.el.style.transition = p.transition; });
+  s.pieces.forEach((p) => { p.el.style.transform = ''; p.el.style.willChange = ''; p.el.style.transition = p.transition; if (p.el.getAttribute('style') === '') p.el.removeAttribute('style'); });
   s.split.forEach(({ el, html }) => { el.innerHTML = html; });
   document.documentElement.classList.remove('g-on');
 }
