@@ -63,5 +63,37 @@ document.addEventListener('astro:page-load', () => {
     cap.textContent = cards[i]?.dataset.caption ?? '';
   };
   strip.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+
+  // Mouse wheel / vertical trackpad scroll over the strip: glide one photo per scroll.
+  // At the first or last photo the page scrolls as usual. Sideways trackpad swipes stay native.
+  const edge = () => strip.getBoundingClientRect().left + parseFloat(getComputedStyle(strip).paddingLeft);
+  const nearest = () => {
+    const l = edge();
+    let i = 0, best = Infinity;
+    cards.forEach((c, k) => { const d = Math.abs(c.getBoundingClientRect().left - l); if (d < best) { best = d; i = k; } });
+    return i;
+  };
+  let target = -1, lockUntil = 0, lastAt = 0, lastMag = 0, acc = 0;
+  strip.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+    const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+    const dir = Math.sign(d);
+    const now = performance.now();
+    const from = now < lockUntil && target >= 0 ? target : nearest();
+    const next = from + dir;
+    if (next < 0 || next >= cards.length) return; // at an end: let the page scroll
+    e.preventDefault();
+    const gap = now - lastAt, mag = Math.abs(d);
+    const fresh = gap > 120 || mag > lastMag * 1.5; // a new scroll, not trackpad momentum
+    lastAt = now; lastMag = mag;
+    if (now < lockUntil || (!fresh && now < lockUntil + 600)) return;
+    acc += d;
+    if (Math.abs(acc) < 24) return;
+    acc = 0;
+    target = next;
+    lockUntil = now + 450;
+    const c = cards[next];
+    strip.scrollTo({ left: strip.scrollLeft + c.getBoundingClientRect().left - edge(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, { passive: false });
 });
 </script>
