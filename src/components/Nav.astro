@@ -5,7 +5,7 @@ const path = Astro.url.pathname;
 const links = [
   { label: 'Work', href: '/#work', current: path === '/' || path.startsWith('/work') },
   { label: 'Side Quests', href: '/side-quests', current: path.startsWith('/side-quests') },
-  { label: 'Resume', href: 'https://drive.google.com/file/d/1wro2zFrOi4ZDQFX8qtZtNebcu6pT-4pw/view?usp=sharing', current: false, external: true },
+  { label: 'Resume', href: 'https://drive.google.com/file/d/1fRGhCuUJsS5wKusSfTjkmd5GZIxNXlhf/view?usp=sharing', current: false, external: true },
 ];
 ---
 <header transition:name="site-nav" class="pointer-events-none fixed inset-x-0 top-3 z-40 flex justify-center px-4 md:top-4">
