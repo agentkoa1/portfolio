@@ -95,6 +95,13 @@
 
 /* Theme switch: instant, nothing fades */
 html.theme-snap, html.theme-snap *, html.theme-snap *::before, html.theme-snap *::after { transition: none !important; }
+/* Theme fade: every colour eases between light and dark together (500ms, ease-in-out). */
+html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
+  transition-property: background-color, color, border-color, outline-color, fill, stroke, box-shadow, text-decoration-color, translate, transform !important;
+  transition-duration: 500ms, 500ms, 500ms, 500ms, 500ms, 500ms, 500ms, 500ms, 500ms, 150ms !important;
+  transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1) !important;
+  transition-delay: 0s !important;
+}
 
 /* Bottom edge: a thin glass haze content scrolls under, clear at the top, frosted at the bottom */
 .edge-glass {
@@ -145,7 +152,7 @@ html.theme-snap, html.theme-snap *, html.theme-snap *::before, html.theme-snap *
 }
 .switch-card[data-switch-card="light"] { border-radius: 15px; }
 .switch-card.is-dragging { scale: 1.03; box-shadow: 0 16px 36px rgb(0 0 0 / 0.14); }
-.switch-card.is-disabled { opacity: 0.45; }
+.switch-card.is-away { display: none !important; }
 .switch-meta { color: var(--sw-meta); }
 .switch-grip {
   position: absolute; top: 4px; display: grid; place-items: center;

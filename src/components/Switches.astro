@@ -1,7 +1,8 @@
 ---
 import Icon from './Icon.astro';
 // Floating switch cards (Figma: draft high-fi › "new nav bar", 314:3494).
-// Drag by the ⠿ grip; position is remembered. Gravity is desktop + homepage only.
+// Drag by the ⠿ grip; position is remembered. Gravity is desktop + homepage only,
+// with a one-time "Try me" hint on a visitor's first homepage visit.
 const grip = (
   `<svg width="8" height="5" viewBox="0 0 8 5" fill="currentColor" aria-hidden="true"><circle cx="1" cy="1" r=".9"/><circle cx="4" cy="1" r=".9"/><circle cx="7" cy="1" r=".9"/><circle cx="1" cy="4" r=".9"/><circle cx="4" cy="4" r=".9"/><circle cx="7" cy="4" r=".9"/></svg>`
 );
@@ -160,14 +161,53 @@ const grip = (
 
   const setChecked = (on: boolean) => gBtn.setAttribute('aria-checked', String(on));
 
-  // Only pages with something to drop get a live switch.
+  // Gravity card lives on the homepage only; work pages keep just the light card.
   document.addEventListener('astro:page-load', () => {
     const ok = !!document.querySelector('[data-gravity-zone]');
     gBtn.disabled = !ok;
-    gCard.classList.toggle('is-disabled', !ok);
-    gCard.title = ok ? '' : 'Try it on the homepage';
+    gCard.classList.toggle('is-away', !ok);
     setChecked(false);
+    place();
+    if (ok) scheduleHint();
   });
+
+  // ---------- First-visit hint: knob nudges twice + "Try me", once per visitor ----------
+  const HINT_KEY = 'gravity-hint-seen';
+  const seen = () => { try { return !!localStorage.getItem(HINT_KEY); } catch { return true; } };
+  const markSeen = () => { try { localStorage.setItem(HINT_KEY, '1'); } catch {} };
+  let hintTimer = 0;
+  const cancelHint = () => clearTimeout(hintTimer);
+  gCard.addEventListener('pointerdown', () => { cancelHint(); markSeen(); });
+  gBtn.addEventListener('click', markSeen);
+  addEventListener('scroll', cancelHint, { passive: true });
+  document.addEventListener('astro:before-swap', cancelHint);
+
+  function scheduleHint() {
+    cancelHint();
+    if (seen() || still.matches || !fine.matches || innerWidth < 768 || scrollY > 0) return;
+    hintTimer = window.setTimeout(() => {
+      if (seen() || scrollY > 0 || gBtn.getAttribute('aria-checked') === 'true') return;
+      markSeen();
+      const knob = gBtn.querySelector<HTMLElement>('.switch-knob')!;
+      knob.animate(
+        [{ transform: 'none' }, { transform: 'translateX(4px)' }, { transform: 'none' }, { transform: 'translateX(4px)' }, { transform: 'none' }],
+        { duration: 800, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' },
+      );
+      // "Try me" pill beside the card, level with the toggle, for 2s.
+      tip.textContent = 'Try me';
+      const r = gBtn.getBoundingClientRect(), card = gCard.getBoundingClientRect();
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      const left = card.left >= w + 16;
+      tip.style.left = `${left ? card.left - w - 8 : card.right + 8}px`;
+      tip.style.top = `${r.top + r.height / 2 - h / 2}px`;
+      tip.dataset.side = left ? 'left' : 'right';
+      tip.classList.add('is-on');
+      window.setTimeout(() => {
+        tip.classList.remove('is-on');
+        window.setTimeout(() => { if (!tip.classList.contains('is-on')) tip.textContent = 'Drag me anywhere'; }, 200);
+      }, 2000);
+    }, 2000);
+  }
 
   gBtn.addEventListener('click', async () => {
     if (busy || gBtn.disabled) return;
